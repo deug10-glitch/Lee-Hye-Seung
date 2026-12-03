@@ -110,6 +110,10 @@ h1,h2,h3{margin:0;line-height:1.3}h1{font-size:28px;font-weight:800}h2{font-size
 .krow .t{flex:1;display:flex;flex-direction:column;line-height:1.35}.krow .t strong{font-size:15px}
 .krow .thumbs{display:flex}.krow .thumbs i{width:34px;height:34px;border-radius:10px;border:2px solid #fff;margin-left:-10px;background:#e9e6f5 center/cover no-repeat;box-shadow:0 1px 3px rgba(0,0,0,.12)}.krow .thumbs i:first-child{margin-left:0}
 .krow b{font-size:13px;color:var(--main);white-space:nowrap}
+.kwho{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kwbtn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 6px 14px;border:1.5px solid var(--line);border-radius:var(--radius);background:#fff;font:inherit;color:var(--text);cursor:pointer;transition:transform .08s,border-color .15s}.kwbtn:hover{border-color:var(--main)}.kwbtn:active{transform:scale(.97);background:var(--surface)}
+.kwbtn svg{width:34px;height:34px;padding:8px;box-sizing:content-box;border-radius:14px;background:var(--surface);fill:none;stroke:var(--main);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:4px}
+.kwbtn strong{font-size:16px;font-weight:800}.kwbtn small{font-size:12px;color:var(--sub)}
 .mlist{display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .mlist a,.mlist button{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 16px;background:#fff;border:none;border-top:1.5px solid var(--line);font:inherit;font-size:15px;color:var(--text);text-decoration:none;text-align:left;cursor:pointer;width:100%}
 .mlist>:first-child{border-top:none}.mlist a:active,.mlist button:active{background:var(--surface)}
@@ -312,6 +316,10 @@ h1,h2,h3{margin:0;line-height:1.3}h1{font-size:28px;font-weight:800}h2{font-size
 <section class="screen" id="6.0" data-name="카테고리">
   <header class="topbar"><h1 class="ttl">카테고리</h1></header>
   <div style="padding:20px 16px 28px;display:flex;flex-direction:column;gap:28px">
+    <section style="display:flex;flex-direction:column;gap:12px">
+      <div><h2>누구랑 해요?</h2><span class="sub">함께할 사람 수에 맞는 게임만 모아 보여 드려요</span></div>
+      <div class="kwho" id="k60-who"></div>
+    </section>
     <section style="display:flex;flex-direction:column;gap:12px">
       <div><h2>장르</h2><span class="sub">고르면 그 장르 게임만 모아 보여 드려요</span></div>
       <div class="kgrid" id="k60-gen"></div>
@@ -547,8 +555,10 @@ function updWish(){const n=WISH.length,b=$('tab-w');b.textContent=n;b.classList.
 window.wish=function(id,e){if(e){e.preventDefault();e.stopPropagation()}const on=WISH.includes(id);WISH=on?WISH.filter(x=>x!==id):[id,...WISH];updWish();
  toast(on?'찜을 뺐어요':(LOGIN&&LOGIN!=='guest'?'찜했어요':'찜했어요 · 로그인하면 계속 남아요'));if($('7.0').classList.contains('on'))render70()};
 const logged=()=>LOGIN&&LOGIN!=='guest';
-const SIT=[['5인 이상','여럿이 함께','5명 이상 같이 할 수 있어요'],['2인','둘이서','친구 · 연인과 2명이서'],['혼자','혼자서','혼자 해도 재밌어요'],['무과금 가능','무료로','돈 안 들이고 시작해요'],['하루 20분 이하','틈틈이 짧게','하루 20분이면 충분해요'],['오프라인 가능','인터넷 없이','비행기 · 지하철에서도'],['저사양','저사양 기기도 OK','오래된 PC · 폰에서도'],['귀여운 그래픽','귀여운 그래픽','보기만 해도 기분 좋은'],['조작 쉬움','게임 초보도','조작이 쉬워요']];
+const WHO=[['혼자','혼자','<circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.9 3.1-6.2 7-6.2s7 2.3 7 6.2"/>'],['2인','둘이서','<circle cx="8.5" cy="8.5" r="3.2"/><circle cx="16" cy="8.5" r="3.2"/><path d="M2.5 20c0-3.4 2.7-5.6 6-5.6s6 2.2 6 5.6M14 14.6c.6-.1 1.3-.2 2-.2 3.3 0 5.5 2.2 5.5 5.6"/>'],['5인 이상','여럿이','<circle cx="12" cy="7" r="2.8"/><circle cx="5.5" cy="9.5" r="2.4"/><circle cx="18.5" cy="9.5" r="2.4"/><path d="M7 20c0-3 2.2-5 5-5s5 2 5 5M1.5 19c0-2.4 1.7-4 4-4 .8 0 1.5.2 2.1.5M22.5 19c0-2.4-1.7-4-4-4-.8 0-1.5.2-2.1.5"/>']];
+const SIT=[['무과금 가능','무료로','돈 안 들이고 시작해요'],['하루 20분 이하','틈틈이 짧게','하루 20분이면 충분해요'],['오프라인 가능','인터넷 없이','비행기 · 지하철에서도'],['저사양','저사양 기기도 OK','오래된 PC · 폰에서도']];
 function render60(){
+ $('k60-who').innerHTML=WHO.map(([c,t,ic])=>`<button class="kwbtn" onclick="k60('${c}','${t}')"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><strong>${t}</strong><small>${c==='5인 이상'?'5명 이상 · ':c==='2인'?'2명 · ':'1명 · '}${match([c],'전체').length}개</small></button>`).join('');
  const used=new Set();$('k60-gen').innerHTML=GEN.map(c=>{const r=match([c],'전체'),w=r.find(g=>g.img&&g.wide&&!used.has(g.id))||r.find(g=>g.img&&g.wide);if(w)used.add(w.id);return `<button class="ktile" onclick="k60('${c}')">${w?`<img src="${w.img}" alt="">`:''}<span><strong>${c}</strong><small>${r.length}개</small></span></button>`}).join('');
  $('k60-sit').innerHTML=SIT.map(([c,t,d])=>{const r=match([c],'전체'),th=r.filter(g=>g.img).slice(0,3);return `<button class="krow" onclick="k60('${c}','${t}')"><span class="t"><strong>${t}</strong><span class="sub">${d}</span></span><span class="thumbs" aria-hidden="true">${th.map(g=>`<i style="background-image:url('${g.img}');background-color:${g.bg||'#e9e6f5'}"></i>`).join('')}</span><b>${r.length}개 ›</b></button>`}).join('');
  $('k60-dev').textContent=`내 기기(${devLabel()}) 기준 게임 수예요`}
