@@ -6,7 +6,7 @@
 .device{width:410px;max-width:100%;height:min(864px,calc(100vh - 48px));margin:24px auto;background:var(--bg);border:10px solid #1d1d1f;border-radius:48px;box-shadow:0 20px 50px rgba(40,20,90,.25);overflow:hidden;position:relative;display:flex;flex-direction:column}
 .statusbar{flex:none;height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:14px;font-weight:700;background:#fff}
 .statusbar i{width:110px;height:28px;border-radius:999px;background:#1d1d1f;display:block}
-.screen{display:none}.screen.on{display:block;flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;position:relative}.screen.on::-webkit-scrollbar{display:none}
+.screen{display:none}.screen.on{display:block;flex:1;min-height:0;overflow-y:auto;position:relative;scrollbar-width:thin;scrollbar-color:#c9bcff transparent}.screen.on::-webkit-scrollbar{width:6px}.screen.on::-webkit-scrollbar-track{background:transparent;margin:6px 0}.screen.on::-webkit-scrollbar-thumb{background:#c9bcff;border-radius:99px}.screen.on::-webkit-scrollbar-thumb:hover{background:var(--main)}
 @media (max-width:440px){.device{margin:0;border:none;border-radius:0;height:100vh;width:100%;box-shadow:none}.statusbar{display:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 #toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;transition:.2s;pointer-events:none}#toast.on{opacity:1}
@@ -100,7 +100,6 @@ h1,h2,h3{margin:0;line-height:1.3}h1{font-size:24px;font-weight:800}h2{font-size
     </div>
     <div class="box" style="display:flex;flex-direction:column;gap:4px"><strong style="font-size:14px">로그인하면 좋은 점</strong><span class="sub" style="font-size:14px">내 기기 설정 기억 · 고른 조건 저장 · 맞춤 추천</span></div>
   </div>
-  <div class="state-bar"><span class="sub" style="align-self:center">모습 바꿔 보기</span><button class="btn-line sm" onclick="document.getElementById('r40-err').style.display='none'">기본</button><button class="btn-line sm" onclick="document.getElementById('r40-err').style.display='block'">로그인 실패 보기</button></div>
   <script>function r40go(m){const b=document.getElementById('loginbtn');if(m&&b){b.className='btn-line sm';b.href='#5.0';b.innerHTML='<span class="mascot" aria-hidden="true"></span>내 정보'}document.getElementById('r40-err').style.display='none';toast(m?m+' 계정으로 로그인했어요':'게스트로 시작해요');location.hash='#1.0'}</script>
 </section>
 <section class="screen" id="1.0" data-name="가입 · 내 기기 설정">
@@ -175,7 +174,6 @@ h1,h2,h3{margin:0;line-height:1.3}h1{font-size:24px;font-weight:800}h2{font-size
       </div>
     </section>
   </div>
-  <div class="state-bar"><span class="sub" style="align-self:center">모습 바꿔 보기</span><button class="btn-line sm" onclick="r20(false)">결과 있음</button><button class="btn-line sm" onclick="r20(true)">결과 없음 보기</button></div>
   <style>
     .cond{margin:0;border:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;align-content:flex-start}.cond legend{font-weight:700;font-size:13px;color:var(--sub);padding:0;margin-bottom:8px}
     .cbody{padding:12px;display:flex;flex-direction:column;gap:8px}.cbody dl{margin:0;display:grid;grid-template-columns:auto 1fr;column-gap:8px;row-gap:2px;font-size:12px}.cbody dt{white-space:nowrap}.cbody dt{color:var(--sub)}.cbody dd{margin:0}
@@ -214,7 +212,6 @@ h1,h2,h3{margin:0;line-height:1.3}h1{font-size:24px;font-weight:800}h2{font-size
       <div id="r21-sim" style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px"></div>
     </section>
   </div>
-  <div class="state-bar"><span class="sub" style="align-self:center">모습 바꿔 보기</span><button class="btn-line sm" onclick="r21spec(true)">권장 사양 확인 중</button><button class="btn-line sm" onclick="r21spec(false)">권장 사양 확인됨</button></div>
   <style>
     .facts{width:100%;border-collapse:collapse;font-size:14px}.facts th,.facts td{padding:12px 16px;text-align:left}.facts tbody tr{border-top:1.5px solid var(--line)}
     .facts thead{display:none}.facts tbody tr{display:grid;grid-template-columns:1fr auto;column-gap:8px;padding:12px 16px}.facts tbody tr:first-child{border-top:none}
@@ -238,7 +235,6 @@ h1,h2,h3{margin:0;line-height:1.3}h1{font-size:24px;font-weight:800}h2{font-size
       <div class="bub me">친구 다섯 명이랑 PC로 같이 할 거 찾는데, 다들 사양이 달라서 무거운 건 안 돼. 너무 비싸도 곤란해.</div>
       <div id="c30-ans" class="bub bot" style="white-space:normal;max-width:100%;display:flex;flex-direction:column;gap:12px"></div>
     </div>
-    <div class="state-bar" style="order:3"><span class="sub" style="align-self:center">모습 바꿔 보기</span><button class="btn-line sm" onclick="c30state('ok')">추천 있음</button><button class="btn-line sm" onclick="c30state('near')">비슷한 것만</button><button class="btn-line sm" onclick="c30state('none')">결과 없음</button></div>
     <form onsubmit="c30send(event)" style="position:sticky;bottom:0;background:#fff;border-top:1.5px solid var(--line);padding:12px 16px;display:flex;gap:8px;align-items:flex-end">
       <label style="flex:1;display:flex;flex-direction:column;gap:2px"><span class="sub" style="font-size:12px">메시지</span><input id="c30-msg" class="input" type="text" placeholder="무엇이든 물어보세요 · 예: 로블록스 공포 게임 추천"></label>
       <button class="btn" type="submit" style="padding:0 18px">보내기</button>
@@ -272,7 +268,6 @@ h1,h2,h3{margin:0;line-height:1.3}h1{font-size:24px;font-weight:800}h2{font-size
     <button class="btn-line" onclick="r50reset()">↺ 기기 선택 초기화 (전체 보기)</button>
     <div style="display:grid;grid-template-columns:auto 1fr;gap:8px"><a class="btn-line" href="#2.0" onclick="toast('바꾸지 않았어요')">취소</a><button class="btn" id="r50-save" onclick="r50save()">저장하고 결과 보기</button></div>
   </div>
-  <div class="state-bar"><span class="sub" style="align-self:center">모습 바꿔 보기</span><button class="btn-line sm" onclick="r50sync()">기본</button><button class="btn-line sm" onclick="document.querySelectorAll('.r50d').forEach(b=>b.classList.remove('on'));r50check()">아무것도 안 고름</button></div>
   <script>
     window.MYDEV=window.MYDEV||['PC','모바일'];
     const r50lab=d=>d.length===0||d.length===3?'전체':['모바일','PC','콘솔'].filter(x=>d.includes(x)).join(' · ');
