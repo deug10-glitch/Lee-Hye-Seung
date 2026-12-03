@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Gempick 카테고리</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#f6f6f6}
+a{color:#1a1a1a}a:hover{color:#000000}
+</style>
+</helmet>
+<div style="font-family: 'Noto Sans KR', system-ui, sans-serif; color: #1a1a1a; background: #f6f6f6; min-height: 100vh; padding: 48px 24px; box-sizing: border-box">
+  <div style="max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+    <div style="font-size: 24px; font-weight: 700">Gempick</div>
+
+    <section aria-labelledby="cat-title" style="background: #ffffff; border: 1px solid #d0d0d0; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 32px">
+      <h1 id="cat-title" style="margin: 0; font-size: 26px">카테고리</h1>
+
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <div>
+          <h2 style="margin: 0; font-size: 19px">① 누구랑 해요?</h2>
+          <p style="margin: 4px 0 0; font-size: 14px; color: #555555">함께할 사람 수에 맞는 게임만 모아 보여 드려요</p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px">
+          <sc-for list="{{who}}" as="w" hint-placeholder-count="3">
+            <button type="button" style="border: 1px solid #a8a8a8; border-radius: 12px; background: #ffffff; padding: 18px 8px; font: inherit; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer">
+              <span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 12px; background: #e6e6e6; display: grid; place-items: center; font-size: 12px; color: #555555">아이콘</span>
+              <strong style="font-size: 17px">{{w.name}}</strong>
+              <span style="font-size: 13px; color: #555555">{{w.sub}}</span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <div>
+          <h2 style="margin: 0; font-size: 19px">② 장르</h2>
+          <p style="margin: 4px 0 0; font-size: 14px; color: #555555">고르면 그 장르 게임만 모아 보여 드려요</p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px">
+          <sc-for list="{{genres}}" as="g" hint-placeholder-count="6">
+            <button type="button" style="height: 96px; border: 1px solid #a8a8a8; border-radius: 12px; background: #e6e6e6; font: inherit; padding: 12px 14px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 2px; cursor: pointer; text-align: left">
+              <span style="font-size: 12px; color: #777777">대표 게임 이미지</span>
+              <strong style="font-size: 17px">{{g.name}}</strong>
+              <span style="font-size: 13px; color: #555555">{{g.n}}개</span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <div>
+          <h2 style="margin: 0; font-size: 19px">③ 이런 상황이라면</h2>
+          <p style="margin: 4px 0 0; font-size: 14px; color: #555555">내 기기(모바일 · PC) 기준 게임 수예요</p>
+        </div>
+        <div style="border: 1px solid #a8a8a8; border-radius: 12px; overflow: hidden">
+          <sc-for list="{{sits}}" as="s" hint-placeholder-count="4">
+            <button type="button" style="{{s.style}}">
+              <span style="flex: 1; display: flex; flex-direction: column">
+                <strong style="font-size: 16px">{{s.name}}</strong>
+                <span style="font-size: 13px; color: #555555">{{s.sub}}</span>
+              </span>
+              <span aria-hidden="true" style="{{s.thumbStyle}}">썸네일 3</span>
+              <span style="font-size: 14px; font-weight: 700">{{s.n}}개 ›</span>
+            </button>
+          </sc-for>
+        </div>
+        <p style="margin: 0; font-size: 13px; color: #555555">[0개일 때] 그 줄을 숨기지 않고 흐리게 + "내 기기에선 아직 없어요" (위 '인터넷 없이' 예시). ①·② 버튼도 0개면 흐리게.</p>
+      </div>
+
+      <p style="margin: 0; border-top: 1px solid #d0d0d0; padding-top: 16px; font-size: 13px; color: #555555">①②③ 어느 것을 눌러도 바로 2.0 조건 선택 · 결과로 이동 (그 조건이 걸린 결과)</p>
+
+      <nav aria-label="하단 탭" style="display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #a8a8a8; padding-top: 12px; text-align: center; font-size: 14px">
+        <span>홈</span><strong style="text-decoration: underline">카테고리</strong><span>찜</span><span>마이페이지</span>
+      </nav>
+    </section>
+
+    <section aria-labelledby="fail-title" style="background: #ffffff; border: 1px solid #d0d0d0; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+      <p style="margin: 0; font-size: 14px; font-weight: 700">[게임 목록을 못 불러왔을 때] ①②③ 대신 화면 세로 가운데에 표시, 하단 탭은 그대로</p>
+      <div style="min-height: 280px; border: 1px dashed #a8a8a8; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 24px">
+        <span aria-hidden="true" style="width: 88px; height: 88px; border-radius: 50%; background: #e6e6e6; display: grid; place-items: center; font-size: 12px; color: #555555">뭉픽 (슬픔)</span>
+        <div>
+          <h2 id="fail-title" style="margin: 0; font-size: 19px">게임 목록을 못 불러왔어요</h2>
+          <p style="margin: 6px 0 0; font-size: 14px; color: #555555">인터넷 연결을 확인하고 다시 시도해 주세요</p>
+        </div>
+        <button type="button" style="height: 48px; min-width: 160px; padding: 0 24px; border: none; border-radius: 8px; background: #1a1a1a; color: #ffffff; font: inherit; font-size: 15px; font-weight: 700">다시 시도</button>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var row = 'width: 100%; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 16px; border: none; border-top: 1px solid #d0d0d0; background: #ffffff; font: inherit; text-align: left; cursor: pointer';
+    var thumb = 'font-size: 12px; color: #555555; background: #e6e6e6; border-radius: 8px; padding: 8px 10px';
+    var who = [
+      { name: '혼자', sub: '1명 · 245개' },
+      { name: '둘이서', sub: '2명 · 160개' },
+      { name: '여럿이', sub: '5명 이상 · 78개' }
+    ];
+    var genres = [
+      { name: '액션', n: 94 }, { name: '어드벤처', n: 65 },
+      { name: '힐링', n: 39 }, { name: '퍼즐/캐주얼', n: 75 },
+      { name: 'RPG', n: 62 }, { name: '슈팅', n: 41 }
+    ];
+    var sits = [
+      { name: '무료로', sub: '돈 안 들이고 시작해요', n: 86 },
+      { name: '틈틈이 짧게', sub: '하루 20분이면 충분해요', n: 130 },
+      { name: '인터넷 없이', sub: '내 기기에선 아직 없어요', n: 0 },
+      { name: '저사양 기기도 OK', sub: '오래된 PC · 폰에서도', n: 145 }
+    ].map(function (s, i) {
+      var st = row + (i === 0 ? '; border-top: none' : '') + (s.n ? '' : '; color: #a8a8a8');
+      return Object.assign({}, s, { style: st, thumbStyle: s.n ? thumb : 'display: none' });
+    });
+    return { who: who, genres: genres, sits: sits };
+  }
+}
+</script>
+</body></html>
