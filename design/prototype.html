@@ -79,8 +79,8 @@ h1,h2,h3{margin:0;line-height:1.3}h1{font-size:28px;font-weight:800}h2{font-size
 .halo img{width:100px;height:100px;object-fit:contain}
 /* 0.0 시작 화면 */
 .statusbar{transition:background .3s,color .3s}.device.splash .statusbar{background:var(--main);color:#fff}
-.splash-s.on{display:flex!important;flex-direction:column;align-items:center;background:var(--main);cursor:pointer}.splash-s.on::before{content:"";flex:33}.splash-s.on::after{content:"";flex:67}
-.splash-box{display:flex;flex-direction:column;align-items:center;gap:14px}
+.splash-s.on{display:flex!important;align-items:center;justify-content:center;background:var(--main);cursor:pointer}
+.splash-box{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:-40px}
 .splash-logo{color:#fff;font-size:52px;font-weight:800;letter-spacing:-1.5px;line-height:1;animation:splashIn .7s cubic-bezier(.2,.8,.2,1) both}
 .splash-tag{margin:0;color:rgba(255,255,255,.82);font-size:16px;font-weight:500;letter-spacing:-.2px;animation:splashIn .7s .25s cubic-bezier(.2,.8,.2,1) both}
 @keyframes splashIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
