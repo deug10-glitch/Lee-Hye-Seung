@@ -77,11 +77,20 @@ h1,h2,h3{margin:0;line-height:1.3}h1{font-size:28px;font-weight:800}h2{font-size
 .hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding-top:8px}
 .halo{width:136px;height:136px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#fff 0,#f5f1ff 55%,#ebe4ff 100%);display:flex;align-items:center;justify-content:center;margin-bottom:14px;box-shadow:0 0 0 8px #faf8ff}
 .halo img{width:100px;height:100px;object-fit:contain}
+/* 0.0 시작 화면 */
+.statusbar{transition:background .3s,color .3s}.device.splash .statusbar{background:var(--main);color:#fff}
+.splash-s.on{display:flex!important;align-items:center;justify-content:center;background:var(--main);cursor:pointer}
+.splash-logo{color:#fff;font-size:52px;font-weight:800;letter-spacing:-1.5px;line-height:1;margin-top:-40px;animation:splashIn .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes splashIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.splash-logo{animation:none}}
 .state-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px;border-top:1.5px dashed var(--line);background:#faf9ff}
 </style></head><body>
 <button id="idx">화면 목록</button><div id="list"></div>
 <div class="device"><div class="statusbar" aria-hidden="true"><span>9:41</span><i></i><span>●●● ▮</span></div>
 <!-- 화면은 여기에 하나씩 추가: <section class="screen" id="1.0" data-name="홈"> ... </section> -->
+<section class="screen splash-s" id="0.0" data-name="시작 화면" onclick="location.replace('#4.0')" aria-label="Gempick 시작 화면">
+  <div class="splash-logo">Gempick</div>
+</section>
 <section class="screen" id="4.0" data-name="로그인 (선택형)">
   <header class="topbar">
     <span class="logo">Gempick</span>
@@ -276,7 +285,7 @@ const S=[...document.querySelectorAll(".screen")],L=document.getElementById("lis
 L.innerHTML=S.map(s=>`<a href="#${s.id}">${s.id} ${s.dataset.name||""}</a>`).join("");
 document.getElementById("idx").onclick=()=>L.classList.toggle("on");
 function toast(m){T.textContent=m;T.classList.add("on");clearTimeout(T._t);T._t=setTimeout(()=>T.classList.remove("on"),1600)}
-function show(){const id=decodeURIComponent(location.hash.slice(1));const t=S.find(s=>s.id===id)||S[0];if(id&&!S.some(s=>s.id===id))toast("아직 만들지 않은 화면이에요");S.forEach(s=>s.classList.toggle("on",s===t));L.classList.remove("on");t.scrollTop=0;window.scrollTo(0,0)}
+function show(){const id=decodeURIComponent(location.hash.slice(1));const t=S.find(s=>s.id===id)||S[0];if(id&&!S.some(s=>s.id===id))toast("아직 만들지 않은 화면이에요");S.forEach(s=>s.classList.toggle("on",s===t));L.classList.remove("on");t.scrollTop=0;document.querySelector(".device").classList.toggle("splash",t.id==="0.0");clearTimeout(window._sp);if(t.id==="0.0")window._sp=setTimeout(()=>location.replace("#4.0"),1800);window.scrollTo(0,0)}
 addEventListener("hashchange",show);show();
 document.addEventListener("click",e=>{const c=e.target.closest(".chip");if(c&&!c.closest('[id="3.0"]'))c.classList.toggle("on");const t=e.target.closest(".tab");if(t){t.parentElement.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t))}});
 </script>
@@ -431,11 +440,11 @@ window.l40=function(how){$('r20-login').textContent=how==='guest'?'게스트':'�
 window.l40err=function(on){$('l40-err').style.display=on?'block':'none';$('l40-m').src=MASCOT[on?'sad':'happy']};
 window.l40close=function(){location.hash='#'+(RET||'1.0')};
 window.d50=function(act){if(act==='save'){const p=picked('d50-list');if(!p.length)return;DEV=p;toast('내 기기를 저장했어요')}else{DEV=[];toast('기기 선택을 초기화했어요 · 모든 기기의 게임을 보여 드려요')}syncDev();location.hash='#2.0'};
-function enter(to,from){if(to==='4.0'&&from&&!['4.0','1.0'].includes(from))RET=from;
+function enter(to,from){if(to==='4.0'&&from&&!['0.0','4.0','1.0'].includes(from))RET=from;
  if(to==='1.0'){devList('d10-list',DEV);upd10()}
  if(to==='5.0'){devList('d50-list',DEV.length?DEV:DEVS.map(d=>d.n));$('d50-now').textContent=devLabel();upd50()}}
 const hid=u=>decodeURIComponent((String(u).split('#')[1])||'');
-addEventListener('hashchange',e=>enter(hid(e.newURL),hid(e.oldURL)||'2.0'));
+addEventListener('hashchange',e=>enter(hid(e.newURL),hid(e.oldURL)||'0.0'));
 enter(hid(location.href),'');
 $('r20-dev').textContent='내 기기: '+devLabel();
 render20();render21();renderAns();
