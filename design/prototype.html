@@ -80,16 +80,18 @@ h1,h2,h3{margin:0;line-height:1.3}h1{font-size:28px;font-weight:800}h2{font-size
 /* 0.0 시작 화면 */
 .statusbar{transition:background .3s,color .3s}.device.splash .statusbar{background:var(--main);color:#fff}
 .splash-s.on{display:flex!important;align-items:center;justify-content:center;background:var(--main);cursor:pointer}
-.splash-logo{color:#fff;font-size:52px;font-weight:800;letter-spacing:-1.5px;line-height:1;margin-top:-40px;animation:splashIn .7s cubic-bezier(.2,.8,.2,1) both}
+.splash-box{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:-40px}
+.splash-logo{color:#fff;font-size:52px;font-weight:800;letter-spacing:-1.5px;line-height:1;animation:splashIn .7s cubic-bezier(.2,.8,.2,1) both}
+.splash-tag{margin:0;color:rgba(255,255,255,.82);font-size:16px;font-weight:500;letter-spacing:-.2px;animation:splashIn .7s .25s cubic-bezier(.2,.8,.2,1) both}
 @keyframes splashIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.splash-logo{animation:none}}
+@media (prefers-reduced-motion:reduce){.splash-logo,.splash-tag{animation:none}}
 .state-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px;border-top:1.5px dashed var(--line);background:#faf9ff}
 </style></head><body>
 <button id="idx">화면 목록</button><div id="list"></div>
 <div class="device"><div class="statusbar" aria-hidden="true"><span>9:41</span><i></i><span>●●● ▮</span></div>
 <!-- 화면은 여기에 하나씩 추가: <section class="screen" id="1.0" data-name="홈"> ... </section> -->
 <section class="screen splash-s" id="0.0" data-name="시작 화면" onclick="location.replace('#4.0')" aria-label="Gempick 시작 화면">
-  <div class="splash-logo">Gempick</div>
+  <div class="splash-box"><div class="splash-logo">Gempick</div><p class="splash-tag">지금 내 상황에 딱 맞는 게임</p></div>
 </section>
 <section class="screen" id="4.0" data-name="로그인 (선택형)">
   <header class="topbar">
