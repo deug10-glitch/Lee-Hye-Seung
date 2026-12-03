@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Gempick 찜</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#f6f6f6}
+a{color:#1a1a1a}a:hover{color:#000000}
+</style>
+</helmet>
+<div style="font-family: 'Noto Sans KR', system-ui, sans-serif; color: #1a1a1a; background: #f6f6f6; min-height: 100vh; padding: 48px 24px; box-sizing: border-box">
+  <div style="max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+    <div style="font-size: 24px; font-weight: 700">Gempick</div>
+
+    <section aria-labelledby="wish-title" style="background: #ffffff; border: 1px solid #d0d0d0; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+        <h1 id="wish-title" style="margin: 0; font-size: 26px">찜</h1>
+        <span style="margin-left: auto; font-size: 15px; color: #555555">③ 3개</span>
+        <button type="button" style="height: 40px; padding: 0 16px; border: 1px solid #a8a8a8; border-radius: 20px; background: #ffffff; font: inherit; font-size: 14px; font-weight: 700">④ 친구에게 보내기</button>
+      </div>
+      <p style="margin: -12px 0 0; font-size: 13px; color: #555555">④ 찜 목록을 카톡 등으로 공유. 공유 기능이 없으면 링크 복사 + "링크를 복사했어요. 친구에게 붙여 넣어 보내 주세요"</p>
+
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px">
+        <sc-for list="{{games}}" as="g" hint-placeholder-count="3">
+          <div style="border: 1px solid #a8a8a8; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column">
+            <div style="height: 96px; background: #e6e6e6; position: relative; display: grid; place-items: center; font-size: 12px; color: #777777">
+              게임 이미지
+              <button type="button" aria-label="찜 빼기" style="position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid #a8a8a8; background: #ffffff; font: inherit; font-size: 16px">♥</button>
+            </div>
+            <div style="padding: 14px; display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 12px; color: #555555">{{g.plat}}</span>
+              <strong style="font-size: 17px">{{g.name}}</strong>
+              <span style="font-size: 13px; color: #555555">과금 {{g.price}} · 인원 {{g.ppl}}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <p style="margin: 0; font-size: 13px; color: #555555">① 카드를 누르면 2.1 게임 상세로 이동 · ② ♥를 누르면 찜에서 빠짐</p>
+
+      <div style="border: 1px solid #1a1a1a; border-radius: 10px; padding: 12px 16px; font-size: 14px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+        <span style="flex: 1"><strong>⑤ [게스트일 때만]</strong> 게스트로 찜한 게임은 앱을 닫으면 사라져요. 로그인하면 계속 남아요.</span>
+        <button type="button" style="height: 40px; padding: 0 18px; border: none; border-radius: 8px; background: #1a1a1a; color: #ffffff; font: inherit; font-size: 14px; font-weight: 700">로그인 → 4.0</button>
+      </div>
+
+      <div style="align-self: center; display: flex; align-items: center; gap: 16px; background: #1a1a1a; color: #ffffff; border-radius: 20px; padding: 10px 18px; font-size: 14px">
+        <span>[찜을 뺐을 때 4초] 찜에서 뺐어요</span><strong style="text-decoration: underline">되돌리기</strong>
+      </div>
+
+      <nav aria-label="하단 탭" style="display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #a8a8a8; padding-top: 12px; text-align: center; font-size: 14px">
+        <span>홈</span><span>카테고리</span><strong style="text-decoration: underline">⑥ 찜</strong><span>마이페이지</span>
+      </nav>
+    </section>
+
+    <section aria-labelledby="empty-title" style="background: #ffffff; border: 1px solid #d0d0d0; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+      <p style="margin: 0; font-size: 14px; font-weight: 700">[찜한 게임이 없을 때] 개수 · 친구에게 보내기 · 게스트 안내는 숨김, 하단 탭은 그대로</p>
+      <div style="min-height: 260px; border: 1px dashed #a8a8a8; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 24px">
+        <span aria-hidden="true" style="width: 88px; height: 88px; border-radius: 50%; background: #e6e6e6; display: grid; place-items: center; font-size: 12px; color: #555555">뭉픽 (하트)</span>
+        <div>
+          <h2 id="empty-title" style="margin: 0; font-size: 19px">아직 찜한 게임이 없어요</h2>
+          <p style="margin: 6px 0 0; font-size: 14px; color: #555555">마음에 드는 게임의 ♡를 눌러 담아 두세요.</p>
+        </div>
+        <button type="button" style="height: 48px; min-width: 200px; padding: 0 24px; border: none; border-radius: 8px; background: #1a1a1a; color: #ffffff; font: inherit; font-size: 15px; font-weight: 700">카테고리에서 골라 보기 → 6.0</button>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var games = [
+      { name: '테라리아', plat: 'PC · 모바일 · 콘솔', price: '구매', ppl: '1~8인' },
+      { name: '어몽 어스', plat: 'PC · 모바일 · 콘솔', price: '무료', ppl: '4~15인' },
+      { name: '스타듀 밸리', plat: 'PC · 모바일 · 콘솔', price: '구매', ppl: '1~8인' }
+    ];
+    return { games: games };
+  }
+}
+</script>
+</body></html>
