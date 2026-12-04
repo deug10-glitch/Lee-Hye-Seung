@@ -11,7 +11,7 @@
 | 퍼소나 | 별도 파일 없음. 기획서 3장 "타깃 사용자" 표가 사용자군 정리 |
 | 인터뷰, 조사 | `게임탐색_카드정리_확정.xlsx` (카드 181개·행동 변수). 인터뷰 원문 PDF(P1~P8)는 저장소에 없음 |
 | 메뉴 구조 | 없음 |
-| 와이어프레임 | `wireframe/` — `Onboarding.dc.html`, `Main.dc.html`, `Detail.dc.html`, `Chat.dc.html`, `2.2-search.dc.html`, `canvas.json` (원본 캔버스: https://claude.ai/artifact/3SAaTUUghAXZ7HUCvr1MW7) |
+| 와이어프레임 | `wireframe/` — `Onboarding.dc.html`, `Main.dc.html`, `Detail.dc.html`, `Chat.dc.html`, `2.2-search.dc.html`, `0.0-splash.dc.html`, `canvas.json` (원본 캔버스: https://claude.ai/artifact/3SAaTUUghAXZ7HUCvr1MW7) |
 
 ## 핵심 기능 (기획서 그대로)
 1. 조건 옵션 (주 기능): 비용·시간, 광고·접속 조건, 함께 플레이, 취향·난이도 4묶음
@@ -32,7 +32,7 @@
 | 3.0 | 뭉픽 챗봇 | `wireframe/Chat.dc.html` | 2.0 떠 있는 "뭉픽에게 물어보기" · 결과 0개, 8.0에서 진입 |
 | 4.0 | 로그인 (선택형) | `wireframe/4.0-login.dc.html` | 찜 · 마이페이지의 로그인 버튼에서 진입. 게스트는 원래 화면으로 |
 | 2.2 | 검색 | `wireframe/2.2-search.dc.html` | 2.0 검색창에서 진입. 최근 본 게임 · 인기 장르 · 많이 보는 게임, 입력하면 결과 목록 |
-| 0.0 | 시작 화면 (스플래시) | 없음 (프로토타입에만) | 앱을 열면 1.8초 뒤 2.0으로 |
+| 0.0 | 시작 화면 (스플래시) | `wireframe/0.0-splash.dc.html` | 앱을 열면 1.8초 뒤 2.0으로 |
 | 5.0 | 설정 (내 기기 수정) | `wireframe/5.0-settings.dc.html` | 2.0 상단 "내 기기" · 마이페이지에서 진입, 저장 후 2.0 |
 | 6.0 | 카테고리 | `wireframe/6.0-category.dc.html` | 하단 탭. 장르 · 누구랑 · 상황을 누르면 2.0에 조건을 걸어 보여 줌 |
 | 7.0 | 찜 | `wireframe/7.0-wish.dc.html` | 하단 탭. 2.0 카드 · 2.1 상세의 ♡로 담음. 카드 → 2.1, 친구에게 보내기(공유) |

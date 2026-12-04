@@ -57,6 +57,14 @@
       "w": 1280,
       "x": 8160,
       "y": 0
+    },
+    "0.0-splash.dc.html": {
+      "expand": "fill",
+      "h": 1200,
+      "title": "08 시작 화면",
+      "w": 1280,
+      "x": 9520,
+      "y": 0
     }
   },
   "createdOnFiles": {
@@ -84,7 +92,8 @@
     "Chat.dc.html",
     "4.0-login.dc.html",
     "5.0-settings.dc.html",
-    "2.2-search.dc.html"
+    "2.2-search.dc.html",
+    "0.0-splash.dc.html"
   ],
   "pages": [],
   "title": "Gempick 와이어프레임"

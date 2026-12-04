@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Gempick 시작 화면</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#f6f6f6}
+a{color:#1a1a1a}a:hover{color:#000000}
+</style>
+</helmet>
+<div style="font-family: 'Noto Sans KR', system-ui, sans-serif; color: #1a1a1a; background: #f6f6f6; min-height: 100vh; padding: 48px 24px; box-sizing: border-box">
+  <div style="max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+    <div style="font-size: 24px; font-weight: 700">Gempick</div>
+
+    <section aria-labelledby="splash-title" style="background: #ffffff; border: 1px solid #d0d0d0; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+      <p style="margin: 0; font-size: 14px; font-weight: 700">[기본] 앱을 열 때마다 가장 먼저 보이는 화면</p>
+      <div style="min-height: 420px; border: 1px solid #a8a8a8; border-radius: 12px; background: #e6e6e6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 24px">
+        <h1 id="splash-title" style="margin: 0; font-size: 44px; letter-spacing: -1px">① Gempick</h1>
+        <p style="margin: 0; font-size: 18px">① 지금 내 상황에 딱 맞는 게임</p>
+      </div>
+      <p style="margin: 0; font-size: 13px; color: #555555">① 로고 + 한 줄 소개만 (다른 버튼 · 안내 없음) · ② 1.8초 뒤 자동으로 2.0 홈, 화면 아무 곳이나 누르면 바로 2.0 · 주소에 화면 번호가 붙어 있어도 늘 이 화면부터</p>
+    </section>
+
+    <section aria-labelledby="fail-title" style="background: #ffffff; border: 1px solid #d0d0d0; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+      <p style="margin: 0; font-size: 14px; font-weight: 700">③ [게임 목록을 불러오지 못했을 때] 자동으로 넘어가지 않고 이 화면에서 다시 시도</p>
+      <div style="min-height: 420px; border: 1px solid #a8a8a8; border-radius: 12px; background: #e6e6e6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 24px">
+        <div style="font-size: 44px; font-weight: 700; letter-spacing: -1px">Gempick</div>
+        <p style="margin: 0; font-size: 18px">지금 내 상황에 딱 맞는 게임</p>
+        <h2 id="fail-title" style="margin: 20px 0 0; font-size: 17px">연결이 불안정해요</h2>
+        <p style="margin: 0; font-size: 14px; color: #555555">게임 목록을 불러오지 못했어요.</p>
+        <button type="button" style="height: 48px; min-width: 200px; padding: 0 24px; border: none; border-radius: 8px; background: #1a1a1a; color: #ffffff; font: inherit; font-size: 15px; font-weight: 700">다시 시도</button>
+      </div>
+      <p style="margin: 0; font-size: 13px; color: #555555">③ 다시 시도에 성공하면 2.0 홈으로 넘어감 · 실패하면 같은 안내를 다시 보여 줌</p>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1200}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>
