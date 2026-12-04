@@ -7,7 +7,7 @@ Gempick(겜픽) 프로젝트 작업물 모음입니다. 2026-12-04 기준 각 �
 | `docs/` | 게임 통합 탐색 서비스 기획서 (Markdown) | https://claude.ai/artifact/CGqBywfCBnucYo1HHLnHuq | 2026-11-13 |
 | `wireframe/` | Gempick 와이어프레임 (온보딩·메인·상세·채팅 화면) | https://claude.ai/artifact/3SAaTUUghAXZ7HUCvr1MW7 | 2026-11-20 |
 | `service-flow/` | 서비스 플로우 | https://claude.ai/artifact/XQX1mJrUWqXdRC5sjixFzr | 2026-12-03 |
-| `prototype/` | Gempick 프로토타입 (링크만) | https://claude.ai/artifact/5LxtcxcHKLTuEH3BrBVUVw | 2026-12-03 |
+| `prototype/` | Gempick 프로토타입 (링크와 추가한 AAA 게임 데이터) | https://claude.ai/artifact/5LxtcxcHKLTuEH3BrBVUVw | 2026-12-04 |
 | `daily-game/` | 오늘의 한 판 | https://claude.ai/artifact/WowWsATjTM4DJGjUovKPLB | 2026-11-06 |
 
 `service-flow/index.html`, `daily-game/index.html`은 브라우저에서 바로 열 수 있습니다.
