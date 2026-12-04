@@ -34,7 +34,7 @@ h1,h2,h3{margin:0;line-height:1.3}h1{font-size:24px;font-weight:800}h2{font-size
 .box{background:var(--surface);border-radius:var(--radius);padding:20px}
 .topbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 16px;position:sticky;top:0;z-index:5;border-bottom:1.5px solid var(--line);background:#fff}
 .logo{display:inline-flex;align-items:center;min-height:44px;font-size:22px;font-weight:800;color:var(--main);letter-spacing:-.5px;text-decoration:none}
-.mascot{width:34px;height:34px;border-radius:50%;background:#f1ecff var(--mhead) 50% 50%/76% auto no-repeat;box-shadow:inset 0 0 0 1.5px #e2d9ff;display:inline-block;flex:none}.btn-line .mascot,.fab .mascot{margin-left:-6px;width:36px;height:30px;border-radius:0;box-shadow:none;background:var(--mhead) center/contain no-repeat}
+.mascot{width:34px;height:34px;border-radius:50%;background:#f1ecff var(--mhead) 50% 50%/76% auto no-repeat;box-shadow:inset 0 0 0 1.5px #e2d9ff;display:inline-block;flex:none}.btn-line .mascot,.fab .mascot{margin-left:0;width:36px;height:30px;border-radius:0;box-shadow:none;background:var(--mhead) center/contain no-repeat}
 .bub.bot.say{position:relative;margin-left:38px;max-width:calc(82% - 38px)}.bub.bot.say::before{content:"";position:absolute;left:-38px;top:0;width:30px;height:30px;border-radius:50%;background:#f1ecff var(--mhappy) 50% 50%/76% auto no-repeat;box-shadow:inset 0 0 0 1.5px #e2d9ff}
 .mexp{position:absolute;right:6px;top:-26px;width:68px;height:68px;object-fit:contain;pointer-events:none}#c30-ans{position:relative;margin-top:22px}#c30-ans>span:nth-of-type(1){padding-right:66px}.typing img{width:56px;height:56px;object-fit:contain;display:block;margin-bottom:4px}
 .pending{color:var(--main-dark);font-weight:800}
@@ -136,7 +136,7 @@ h1,h2,h3{margin:0;line-height:1.3}h1{font-size:24px;font-weight:800}h2{font-size
 .mlist .r{margin-left:auto;color:var(--sub);font-size:13px}.mlist a .r::after{content:"  ›";font-size:16px}
 .mlist svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--main);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .devlink{flex:none;font-size:13px;font-weight:700;color:var(--main);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 2px}
-.fab{position:absolute;right:16px;bottom:92px;z-index:7;display:none;align-items:center;gap:6px;min-height:48px;padding:0 16px 0 8px;border-radius:999px;background:#fff;border:1.5px solid var(--main);color:var(--main);font-size:14px;font-weight:800;text-decoration:none;box-shadow:0 6px 18px rgba(83,38,224,.25);transition:transform .08s}.fab.on{display:inline-flex}.fab:active{transform:scale(.96)}.fab .mascot{width:34px;height:34px;border:none}
+.fab{position:absolute;right:16px;bottom:92px;z-index:7;display:none;align-items:center;gap:6px;min-height:48px;padding:0 16px 0 14px;border-radius:999px;background:#fff;border:1.5px solid var(--main);color:var(--main);font-size:14px;font-weight:800;text-decoration:none;box-shadow:0 6px 18px rgba(83,38,224,.25);transition:transform .08s}.fab.on{display:inline-flex}.fab:active{transform:scale(.96)}.fab .mascot{width:34px;height:34px;border:none}
 .state-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px;border-top:1.5px dashed var(--line);background:#faf9ff}
 </style></head><body>
 
@@ -358,7 +358,7 @@ h1,h2,h3{margin:0;line-height:1.3}h1{font-size:24px;font-weight:800}h2{font-size
   <header class="topbar"><h1 class="ttl">마이페이지</h1></header>
   <div style="padding:20px 16px 28px;display:flex;flex-direction:column;gap:16px">
     <div class="box mcard">
-      <span class="mascot" aria-hidden="true" style="width:64px;height:64px"></span>
+      <span class="mascot" id="m80-m" aria-hidden="true" style="width:64px;height:64px"></span>
       <div class="mtx"><span class="mhow" id="m80-how"></span><strong id="m80-name">게스트</strong><span class="sub" id="m80-sub">로그인하면 찜과 기기 설정이 계속 남아요</span></div>
       <a class="btn sm" id="m80-login" href="#4.0" style="flex:none">로그인</a>
     </div>
@@ -699,4 +699,5 @@ let dy=null,st0=0;th.addEventListener('pointerdown',e=>{dy=e.clientY;st0=cur().s
 th.addEventListener('pointermove',e=>{if(dy==null)return;const s=cur(),h=bar.clientHeight-th.offsetHeight,max=s.scrollHeight-s.clientHeight;s.scrollTop=st0+(e.clientY-dy)*max/Math.max(1,h)});
 th.addEventListener('pointerup',()=>{dy=null;th.classList.remove('drag')});setTimeout(upd,50)})();
 </script>
+<script>try{const m=document.getElementById('m80-m');if(m&&MASCOT.h_excited)m.style.backgroundImage='url('+MASCOT.h_excited+')'}catch(e){}</script>
 </body></html>
