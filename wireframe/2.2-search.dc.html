@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Gempick 검색</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#f6f6f6}
+a{color:#1a1a1a}a:hover{color:#000000}
+</style>
+</helmet>
+<div style="font-family: 'Noto Sans KR', system-ui, sans-serif; color: #1a1a1a; background: #f6f6f6; min-height: 100vh; padding: 48px 24px; box-sizing: border-box">
+  <div style="max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+    <div style="font-size: 24px; font-weight: 700">Gempick</div>
+
+    <section aria-labelledby="search-title" style="background: #ffffff; border: 1px solid #d0d0d0; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <button type="button" aria-label="뒤로" style="width: 44px; height: 44px; border: 1px solid #a8a8a8; border-radius: 8px; background: #ffffff; font: inherit; font-size: 18px; flex: none">←</button>
+        <label for="q" id="search-title" style="position: absolute; left: -9999px">게임 검색</label>
+        <input id="q" type="search" placeholder="게임 이름 · 줄임말(롤 · 배그) · 장르" style="flex: 1; height: 48px; box-sizing: border-box; border: 2px solid #1a1a1a; border-radius: 8px; padding: 0 14px; font: inherit; font-size: 16px">
+      </div>
+      <p style="margin: -12px 0 0; font-size: 13px; color: #555555">① 들어오면 바로 입력할 수 있게 커서가 검색창에 · ⑤ ← 누르면 들어오기 전 화면(2.0)으로</p>
+
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; align-items: center"><h2 style="margin: 0; font-size: 18px">③ 최근 본 게임</h2><button type="button" style="margin-left: auto; border: none; background: none; font: inherit; font-size: 14px; text-decoration: underline">전체 삭제</button></div>
+        <div style="display: flex; gap: 12px; overflow: hidden">
+          <div style="flex: 0 0 120px; border: 1px solid #a8a8a8; border-radius: 12px; overflow: hidden">
+            <div style="height: 72px; background: #e6e6e6; display: grid; place-items: center; font-size: 12px; color: #777777">게임 이미지</div>
+            <div style="padding: 8px 10px; font-size: 13px; font-weight: 500">스타듀 밸리</div>
+          </div>
+          <div style="flex: 0 0 120px; border: 1px solid #a8a8a8; border-radius: 12px; overflow: hidden">
+            <div style="height: 72px; background: #e6e6e6; display: grid; place-items: center; font-size: 12px; color: #777777">게임 이미지</div>
+            <div style="padding: 8px 10px; font-size: 13px; font-weight: 500">마인크래프트</div>
+          </div>
+          <div style="flex: 0 0 120px; border: 1px solid #a8a8a8; border-radius: 12px; overflow: hidden">
+            <div style="height: 72px; background: #e6e6e6; display: grid; place-items: center; font-size: 12px; color: #777777">게임 이미지</div>
+            <div style="padding: 8px 10px; font-size: 13px; font-weight: 500">어몽 어스</div>
+          </div>
+          <div style="flex: 0 0 120px; border: 1px solid #a8a8a8; border-radius: 12px; overflow: hidden">
+            <div style="height: 72px; background: #e6e6e6; display: grid; place-items: center; font-size: 12px; color: #777777">게임 이미지</div>
+            <div style="padding: 8px 10px; font-size: 13px; font-weight: 500">리그 오브 레전드</div>
+          </div>
+        </div>
+        <p style="margin: 0; font-size: 13px; color: #555555">가로로 넘김, 최대 10개 · 카드를 누르면 2.1 · 전체 삭제 뒤 4초 동안 "되돌리기" · [본 게임이 없을 때] 이 줄 전체를 숨김</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 18px">③ 인기 장르</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #a8a8a8; border-radius: 18px; background: #ffffff; font: inherit; font-size: 14px">힐링</button><button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #a8a8a8; border-radius: 18px; background: #ffffff; font: inherit; font-size: 14px">RPG</button><button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #a8a8a8; border-radius: 18px; background: #ffffff; font: inherit; font-size: 14px">액션</button><button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #a8a8a8; border-radius: 18px; background: #ffffff; font: inherit; font-size: 14px">스포츠</button><button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #a8a8a8; border-radius: 18px; background: #ffffff; font: inherit; font-size: 14px">서바이벌</button><button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #a8a8a8; border-radius: 18px; background: #ffffff; font: inherit; font-size: 14px">협동</button><button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #a8a8a8; border-radius: 18px; background: #ffffff; font: inherit; font-size: 14px">퍼즐/캐주얼</button><button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #a8a8a8; border-radius: 18px; background: #ffffff; font: inherit; font-size: 14px">어드벤처</button><button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #a8a8a8; border-radius: 18px; background: #ffffff; font: inherit; font-size: 14px">슈팅</button><button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #a8a8a8; border-radius: 18px; background: #ffffff; font: inherit; font-size: 14px">경쟁</button><button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #a8a8a8; border-radius: 18px; background: #ffffff; font: inherit; font-size: 14px">귀여운 그래픽</button><button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #a8a8a8; border-radius: 18px; background: #ffffff; font: inherit; font-size: 14px">어두운 분위기</button></div>
+        <p style="margin: 0; font-size: 13px; color: #555555">누르면 그 장르로 검색</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h2 style="margin: 0; font-size: 18px">③ 지금 사람들이 많이 보는 게임</h2>
+        <p style="margin: 0 0 8px; font-size: 13px; color: #555555">이번 주 Gempick에서 많이 본 순서예요 · 누르면 2.1</p>
+        <ol style="list-style: none; margin: 0; padding: 0">
+          <li style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #e0e0e0">
+            <strong style="width: 24px; text-align: center; font-size: 16px">1</strong>
+            <span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 8px; background: #e6e6e6; flex: none"></span>
+            <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 15px">리그 오브 레전드</strong><span style="font-size: 13px; color: #555555">PC · 무료</span></span>
+          </li>
+          <li style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #e0e0e0">
+            <strong style="width: 24px; text-align: center; font-size: 16px">2</strong>
+            <span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 8px; background: #e6e6e6; flex: none"></span>
+            <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 15px">발로란트</strong><span style="font-size: 13px; color: #555555">PC · 콘솔 · 무료</span></span>
+          </li>
+          <li style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #e0e0e0">
+            <strong style="width: 24px; text-align: center; font-size: 16px">3</strong>
+            <span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 8px; background: #e6e6e6; flex: none"></span>
+            <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 15px">메이플스토리</strong><span style="font-size: 13px; color: #555555">PC · 무료</span></span>
+          </li>
+          <li style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #e0e0e0">
+            <strong style="width: 24px; text-align: center; font-size: 16px">4</strong>
+            <span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 8px; background: #e6e6e6; flex: none"></span>
+            <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 15px">배틀그라운드</strong><span style="font-size: 13px; color: #555555">PC · 콘솔 · 무료</span></span>
+          </li>
+          <li style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #e0e0e0">
+            <strong style="width: 24px; text-align: center; font-size: 16px">5</strong>
+            <span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 8px; background: #e6e6e6; flex: none"></span>
+            <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 15px">EA SPORTS FC 26</strong><span style="font-size: 13px; color: #555555">PC · 콘솔 · ₩22,000~</span></span>
+          </li>
+          <li style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #e0e0e0">
+            <strong style="width: 24px; text-align: center; font-size: 16px">6</strong>
+            <span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 8px; background: #e6e6e6; flex: none"></span>
+            <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 15px">로스트아크</strong><span style="font-size: 13px; color: #555555">PC · 무료</span></span>
+          </li>
+          <li style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #e0e0e0">
+            <strong style="width: 24px; text-align: center; font-size: 16px">7</strong>
+            <span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 8px; background: #e6e6e6; flex: none"></span>
+            <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 15px">마인크래프트</strong><span style="font-size: 13px; color: #555555">PC · 모바일 · 콘솔 · ₩10,800~</span></span>
+          </li>
+          <li style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #e0e0e0">
+            <strong style="width: 24px; text-align: center; font-size: 16px">8</strong>
+            <span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 8px; background: #e6e6e6; flex: none"></span>
+            <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 15px">원신</strong><span style="font-size: 13px; color: #555555">PC · 모바일 · 콘솔 · 무료</span></span>
+          </li>
+          <li style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #e0e0e0">
+            <strong style="width: 24px; text-align: center; font-size: 16px">9</strong>
+            <span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 8px; background: #e6e6e6; flex: none"></span>
+            <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 15px">엘든 링</strong><span style="font-size: 13px; color: #555555">PC · 콘솔 · ₩64,800~</span></span>
+          </li>
+          <li style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #e0e0e0">
+            <strong style="width: 24px; text-align: center; font-size: 16px">10</strong>
+            <span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 8px; background: #e6e6e6; flex: none"></span>
+            <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 15px">GTA 5</strong><span style="font-size: 13px; color: #555555">PC · 콘솔 · ₩55,000~</span></span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section aria-labelledby="typed-title" style="background: #ffffff; border: 1px solid #d0d0d0; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+      <p id="typed-title" style="margin: 0; font-size: 14px; font-weight: 700">[검색어를 입력했을 때] 최근 본 게임 · 인기 장르 · 순위 대신 결과 목록</p>
+      <div style="display: flex; align-items: center; gap: 12px">
+        <span style="width: 44px; height: 44px; border: 1px solid #a8a8a8; border-radius: 8px; display: grid; place-items: center; flex: none">←</span>
+        <div style="flex: 1; height: 48px; border: 2px solid #1a1a1a; border-radius: 8px; padding: 0 14px; display: flex; align-items: center; font-size: 16px">스듀</div>
+      </div>
+      <ul style="list-style: none; margin: 0; padding: 0">
+          <li style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #e0e0e0">
+            <span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 8px; background: #e6e6e6; flex: none"></span>
+            <span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 15px">스타듀 밸리</strong><span style="font-size: 13px; color: #555555">PC · 모바일 · 콘솔 · 힐링 · ₩7,700</span></span>
+          </li>
+      </ul>
+      <p style="margin: 0; font-size: 13px; color: #555555">② 결과를 누르면 2.1 게임 상세 (가장 중요한 행동) · 이름 · 줄임말 · 장르로 찾음</p>
+    </section>
+
+    <section aria-labelledby="none-title" style="background: #ffffff; border: 1px solid #d0d0d0; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+      <p style="margin: 0; font-size: 14px; font-weight: 700">④ [검색 결과가 0개일 때]</p>
+      <div style="min-height: 180px; border: 1px dashed #a8a8a8; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 24px">
+        <h2 id="none-title" style="margin: 0; font-size: 19px">"○○○"에 맞는 게임이 없어요</h2>
+        <p style="margin: 0; font-size: 14px; color: #555555">다른 이름이나 장르로 다시 검색해 보세요.</p>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

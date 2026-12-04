@@ -49,6 +49,14 @@
       "w": 1280,
       "x": 6800,
       "y": 0
+    },
+    "2.2-search.dc.html": {
+      "expand": "fill",
+      "h": 2100,
+      "title": "07 검색",
+      "w": 1280,
+      "x": 8160,
+      "y": 0
     }
   },
   "createdOnFiles": {
@@ -75,7 +83,8 @@
     "Detail.dc.html",
     "Chat.dc.html",
     "4.0-login.dc.html",
-    "5.0-settings.dc.html"
+    "5.0-settings.dc.html",
+    "2.2-search.dc.html"
   ],
   "pages": [],
   "title": "Gempick 와이어프레임"
