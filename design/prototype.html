@@ -241,10 +241,11 @@ h1,h2,h3{margin:0;line-height:1.3}h1{font-size:24px;font-weight:800}h2{font-size
       <img data-m="wink" alt="" style="width:84px;height:84px;object-fit:contain;margin:0 0 -12px 38px"><div class="bub bot say">안녕하세요, 뭉픽이에요! 게임 추천도, 게임 이야기도, 그냥 수다도 좋아요. 누구랑, 어떤 기기로 할지 말해 주면 딱 맞는 게임을 찾아 줄게요.</div>
       <div id="c30-ans" class="bub bot" style="display:none;white-space:normal;max-width:100%;flex-direction:column;gap:12px"></div>
     </div>
-    <form id="c30-form" onsubmit="c30send(event)" style="position:sticky;bottom:0;background:#fff;border-top:1.5px solid var(--line);padding:12px 16px;display:flex;gap:8px;align-items:flex-end">
+    <form id="c30-form" onsubmit="event.preventDefault();window.c30send&&c30send(event);return false" style="position:sticky;bottom:0;background:#fff;border-top:1.5px solid var(--line);padding:12px 16px;display:flex;gap:8px;align-items:flex-end">
       <label style="flex:1;display:flex;flex-direction:column;gap:2px"><span class="sub" style="font-size:12px">메시지</span><input id="c30-msg" class="input" type="text" placeholder="무엇이든 물어보세요 · 예: GTA 6 얼마야?"></label>
       <button class="btn" type="submit" style="padding:0 18px">보내기</button>
     </form>
+    <script>document.getElementById('c30-form').addEventListener('submit',function(e){e.preventDefault()})</script>
   </div>
   <style>
     .bub{white-space:pre-line;max-width:82%;padding:12px 16px;font-size:15px;line-height:1.5}
@@ -329,12 +330,12 @@ h1,h2,h3{margin:0;line-height:1.3}h1{font-size:24px;font-weight:800}h2{font-size
   <div class="kfail" id="k60-fail" hidden><img data-m="sad" alt=""><div><h3>게임 목록을 못 불러왔어요</h3><p class="sub">인터넷 연결을 확인하고 다시 시도해 주세요</p></div><button class="btn" onclick="k60fail(false)">다시 시도</button></div>
   <div id="k60-body" style="padding:20px 16px 28px;display:flex;flex-direction:column;gap:28px">
     <section style="display:flex;flex-direction:column;gap:12px">
-      <div><h2>누구랑 해요?</h2><span class="sub">함께할 사람 수에 맞는 게임만 모아 보여 드려요</span></div>
-      <div class="kwho" id="k60-who"></div>
-    </section>
-    <section style="display:flex;flex-direction:column;gap:12px">
       <div><h2>장르</h2><span class="sub">고르면 그 장르 게임만 모아 보여 드려요</span></div>
       <div class="kgrid" id="k60-gen"></div>
+    </section>
+    <section style="display:flex;flex-direction:column;gap:12px">
+      <div><h2>누구랑 해요?</h2><span class="sub">함께할 사람 수에 맞는 게임만 모아 보여 드려요</span></div>
+      <div class="kwho" id="k60-who"></div>
     </section>
     <section style="display:flex;flex-direction:column;gap:12px">
       <div><h2>이런 상황이라면</h2><span class="sub" id="k60-dev">내 기기 기준 게임 수예요</span></div>
@@ -671,24 +672,44 @@ const RULES=`너는 게임 추천 앱 Gempick의 강아지 마스코트 "뭉픽"
 - picks: 아래 목록에 있는 게임을 추천하거나 이야기할 때만 그 id를 최대 3개. 목록에 없는 게임은 reply에만 써.
 Gempick 게임 목록 (id|이름|기기|가격|인원|모드·장르):
 ${CATALOG}`;
-function bubble(cls,t){const d=document.createElement('div');d.className='bub '+cls+(cls.startsWith('bot')?' say':'');d.textContent=t;$('c30-log').append(d);d.scrollIntoView({behavior:'smooth',block:'nearest'});return d}
-function pickBubble(ids){const gs=[...new Set(ids)].map(id=>G[id]).filter(Boolean).slice(0,3);if(!gs.length)return;const d=document.createElement('div');d.className='bub bot';d.style.cssText='max-width:100%;display:flex;flex-direction:column;gap:8px';
+/* 대화 기록: 페이지가 다시 열려도(새로고침·새 버전) 이어서 보이게 이 탭에만 저장 */
+const HKEY='gempick-chat-v1';let HIST=[],REPLAY=false;
+function saveHist(){try{sessionStorage.setItem(HKEY,JSON.stringify({h:HIST.slice(-80),t:TURNS.slice(-20)}))}catch(e){}}
+function rec(x){if(REPLAY)return;HIST.push(x);saveHist()}
+function bubble(cls,t){const d=document.createElement('div');d.className='bub '+cls+(cls.startsWith('bot')?' say':'');d.textContent=t;$('c30-log').append(d);d.scrollIntoView({behavior:'smooth',block:'nearest'});if(!cls.includes('typing'))rec({b:cls,t});return d}
+function pickBubble(ids){const gs=[...new Set(ids)].map(id=>G[id]).filter(Boolean).slice(0,3);if(!gs.length)return;rec({p:gs.map(g=>g.id)});const d=document.createElement('div');d.className='bub bot';d.style.cssText='max-width:100%;display:flex;flex-direction:column;gap:8px';
  d.style.whiteSpace='normal';d.innerHTML='<span>Gempick에서 바로 볼 수 있는 게임이에요.</span>'+gs.map(g=>`<a class="card" href="#2.1" onclick="openGame('${g.id}')" style="flex-direction:row;align-items:center">${img(g,'side')}<div class="cbody" style="gap:2px"><h3 style="font-size:15px">${esc(g.name)}</h3><span class="sub">${people(g)} · ${g.price===0?'무료':won(g.price)} · ${g.plat.join('·')}</span></div></a>`).join('');$('c30-log').append(d)}
-window.c30send=async function(e){e.preventDefault();if(BUSY)return;const i=$('c30-msg'),v=i.value.trim();if(!v){toast('메시지를 입력해 주세요');return}
+/* 간단 모드 대답: 어떤 말에서 오류가 나도 대화가 멈추지 않게 */
+function safeLocal(v){try{localReply(v)}catch(e){try{console.error(e)}catch(_){}bubble('bot','앗, 그 말은 제가 잘 못 알아들었어요. 조금 다르게 말해 줄래요? 예: "친구랑 무료로 할 게임", "GTA 6 얼마야?"');quick(QR.start)}}
+const AI_WAIT=45000;
+window.c30send=async function(e){if(e)e.preventDefault();if(BUSY)return;const i=$('c30-msg'),v=i.value.trim();if(!v){toast('메시지를 입력해 주세요');return}
  document.querySelectorAll('.c30-qr').forEach(x=>x.remove());bubble('me',v);i.value='';
- if(!(SAMPLE&&AI)){BUSY=true;const w=bubble('bot typing','');w.innerHTML=`<img src="${MASCOT.running}" alt="">생각하는 중…`;setTimeout(()=>{w.remove();localReply(v);BUSY=false},450);return}
+ if(!(SAMPLE&&AI)){BUSY=true;const w=bubble('bot typing','');w.innerHTML=`<img src="${MASCOT.running}" alt="">생각하는 중…`;setTimeout(()=>{w.remove();try{safeLocal(v)}finally{BUSY=false}},450);return}
  BUSY=true;const wait=bubble('bot typing','');wait.innerHTML=`<img src="${MASCOT.running}" alt="">게임 찾으러 달려가는 중…`;TURNS.push({role:'user',content:v});
- try{const r=await SAMPLE.json([{role:'user',content:RULES},{role:'assistant',content:'{"reply":"알겠어요! 뭉픽으로 대화할게요.","conds":[],"tab":null,"picks":[]}'},...TURNS.slice(-10)],{modelTier:'default',cache:false});
-  const reply=String(r&&r.reply||'음… 다시 한 번 말해 줄래요?');wait.className='bub bot say';wait.textContent=reply;TURNS.push({role:'assistant',content:reply});
-  const cs=Array.isArray(r.conds)?r.conds.map(String).filter(c=>ALLC.includes(c)):[];const tb=['전체','PC','모바일','콘솔'].includes(r.tab)?r.tab:null;
-  if(cs.length||tb){C={sel:[],tab:tb||'전체'};cs.forEach(addC);showAns()}
-  if(Array.isArray(r.picks))pickBubble(r.picks.map(String));
+ const fallback=()=>{TURNS.pop();wait.remove();safeLocal(v)};
+ try{let r;
+  try{r=await Promise.race([SAMPLE.json([{role:'user',content:RULES},{role:'assistant',content:'{"reply":"알겠어요! 뭉픽으로 대화할게요.","conds":[],"tab":null,"picks":[]}'},...TURNS.slice(-10)],{modelTier:'default',cache:false}),
+   new Promise((_,no)=>setTimeout(()=>no({code:'timeout'}),AI_WAIT))])}
+  catch(err){const c=err&&err.code;
+   if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c)){AI=false;if(c!=='not_granted')SAMPLE=null;setMode();toast('간단 모드로 바꿔서 대답할게요')}
+   else if(c==='rate_limited')toast('지금 AI가 바빠서 간단 모드로 대답할게요');
+   else if(c==='timeout')toast('AI 대답이 늦어서 간단 모드로 먼저 대답할게요');
+   fallback();return}
+  if(!r||typeof r!=='object'||Array.isArray(r))r={reply:typeof r==='string'?r:''};
+  const reply=String(r.reply==null?'':r.reply).trim();
+  if(!reply){fallback();return}
+  wait.className='bub bot say';wait.textContent=reply;rec({b:'bot',t:reply});TURNS.push({role:'assistant',content:reply});
+  try{const cs=Array.isArray(r.conds)?r.conds.map(String).filter(c=>ALLC.includes(c)):[];const tb=['전체','PC','모바일','콘솔'].includes(r.tab)?r.tab:null;
+   if(cs.length||tb){C={sel:[],tab:tb||'전체'};cs.forEach(addC);showAns()}
+   if(Array.isArray(r.picks))pickBubble(r.picks.filter(x=>typeof x==='string'||typeof x==='number').map(String))}catch(e){}
   wait.scrollIntoView({behavior:'smooth',block:'start'})}
- catch(err){TURNS.pop();wait.remove();const c=err&&err.code;
-  if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c)){AI=false;setMode();if(c!=='not_granted')SAMPLE=null,setMode();toast('간단 모드로 바꿔서 대답할게요')}
-  else if(c==='rate_limited')toast('지금 AI가 바빠서 간단 모드로 대답할게요');
-  localReply(v)}
- finally{BUSY=false}};
+ catch(e){if(wait.isConnected&&wait.classList.contains('typing'))fallback()}
+ finally{BUSY=false;saveHist()}};
+/* 저장된 대화 되살리기 */
+(()=>{let s=null;try{s=JSON.parse(sessionStorage.getItem(HKEY)||'null')}catch(e){}
+ if(!s||!Array.isArray(s.h)||!s.h.length)return;HIST=s.h;if(Array.isArray(s.t))TURNS=s.t.filter(x=>x&&(x.role==='user'||x.role==='assistant')&&typeof x.content==='string');
+ REPLAY=true;try{const sep=document.createElement('div');sep.className='sub';sep.style.cssText='align-self:center;font-size:12px';sep.textContent='— 이전 대화 —';$('c30-log').append(sep);
+  HIST.forEach(x=>{if(x&&typeof x.b==='string'&&typeof x.t==='string')bubble(x.b==='me'?'me':'bot',x.t);else if(x&&Array.isArray(x.p))pickBubble(x.p.map(String))})}catch(e){}REPLAY=false})();
 quick(QR.start);
 /* ---------- 1.0 · 4.0 · 5.0 ---------- */
 const DEVS=[{n:'모바일',s:'iOS · Android',i:'<svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>'},
