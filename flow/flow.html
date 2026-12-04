@@ -1,26 +1,93 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>서비스 플로우</title>
-<style>body{font-family:system-ui,sans-serif;margin:0;padding:24px;background:#fafaf8;color:#222}h1{font-size:22px}h2{font-size:17px;margin:32px 0 6px}.box{background:#fff;border:1px solid #ddd;border-radius:12px;padding:16px;overflow-x:auto}.lg{font-size:13px;color:#555}.lg span{display:inline-block;margin-right:14px}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}</style>
+<style>body{font-family:system-ui,sans-serif;margin:0;padding:24px;background:#fafaf8;color:#222}h1{font-size:22px}h2{font-size:17px;margin:32px 0 6px}.box{background:#fff;border:1px solid #ddd;border-radius:12px;padding:16px;overflow-x:auto}.lg{font-size:13px;color:#555}.lg span{display:inline-block;margin-right:14px}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}.goal{font-size:13px;color:#555;margin:0 0 8px}</style>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script></head><body>
 <h1>Gempick 서비스 플로우</h1>
-<p class="lg"><span><i style="background:#e8f1ff;border:1px solid #4a7fd6"></i>와이어프레임 있음</span><span><i style="background:#fff4e0;border:1px dashed #d68a1a"></i>와이어프레임 없음</span><span><i style="background:#ffecec;border:1px dashed #c44"></i>새 화면</span></p>
-<h2>플로우 1: 친구들과 함께할 게임 찾기 (핵심)</h2>
+<p class="lg"><span><i style="background:#e8f1ff;border:1px solid #4a7fd6"></i>와이어프레임 있음</span><span><i style="background:#fff4e0;border:1px dashed #d68a1a"></i>와이어프레임 없음</span><span><i style="background:#ffecec;border:1px dashed #c44"></i>새 화면</span><span>굵은 화살표 = 핵심 플로우 · 점선 = 갈림길</span></p>
+<p class="lg">화면 11개 (0.0 · 1.0 · 2.0 · 2.1 · 2.2 · 3.0 · 4.0 · 5.0 · 6.0 · 7.0 · 8.0) · 플로우 6개 · 2026-12-04 프로토타입 기준</p>
+
+<h2>전체 서비스 플로우</h2>
+<p class="goal">하단 탭(홈 · 카테고리 · 찜 · 마이페이지)은 2.0 · 6.0 · 7.0 · 8.0 어디서나 서로 오갈 수 있어요. 떠 있는 "뭉픽에게 물어보기" 버튼은 2.0에만 있어요.</p>
 <div class="box"><pre class="mermaid">
 flowchart LR
-  S2_0["조건 선택 결과 2.0"] -->|"함께 플레이 비용 칩 선택 후 PC 탭"| S2_0
-  S2_0 -->|"결과 카드 누름"| S2_1["게임 상세 2.1"]
-  S2_1 -->|"스토어 버튼"| EXT["외부 스토어 목표 달성"]
-  S2_0 -.->|"결과 0개 일부 조건 만족 관련 게임 카드"| S2_1
-  S2_0 -.->|"결과 0개 보조 마스코트에게 물어보기"| S3_0["마스코트 챗봇 3.0"]
+  S0_0["시작 화면 0.0"] -->|"1.8초 뒤 또는 누름"| S2_0
+  subgraph G_HOME["홈 탭"]
+    S2_0["조건 선택 결과 2.0"]
+    S2_1["게임 상세 2.1"]
+    S2_2["검색 2.2"]
+    S3_0["뭉픽 챗봇 3.0"]
+  end
+  subgraph G_CAT["카테고리 탭"]
+    S6_0["카테고리 6.0"]
+  end
+  subgraph G_WISH["찜 탭"]
+    S7_0["찜 7.0"]
+  end
+  subgraph G_MY["마이페이지 탭"]
+    S8_0["마이페이지 8.0"]
+    S5_0["설정 내 기기 5.0"]
+  end
+  subgraph G_LOGIN["로그인 가입"]
+    S4_0["로그인 4.0"]
+    S1_0["가입 내 기기 설정 1.0"]
+  end
+  S2_0 ==>|"결과 카드"| S2_1
+  S2_1 ==>|"스토어 버튼"| EXT["외부 스토어 목표 달성"]
+  S2_1 -->|"비슷한 조건의 게임"| S2_1
+  S2_0 -->|"검색창"| S2_2
+  S2_2 -->|"게임 누름"| S2_1
+  S2_2 -->|"인기 장르"| S2_0
+  S2_0 -->|"뭉픽에게 물어보기"| S3_0
+  S3_0 -->|"추천 게임 카드"| S2_1
+  S3_0 -->|"이 조건으로 전체 결과 보기"| S2_0
+  S2_0 -->|"모바일 PC 기준"| S5_0
+  S5_0 -->|"저장 또는 초기화"| S2_0
+  S2_0 -->|"하단 탭"| S6_0
+  S2_0 -->|"하단 탭"| S7_0
+  S2_0 -->|"하단 탭"| S8_0
+  S6_0 -->|"장르 누구랑 상황 누름"| S2_0
+  S7_0 -->|"카드 누름"| S2_1
+  S7_0 -->|"친구에게 보내기"| SHARE["친구에게 공유 목표 달성"]
+  S7_0 -.->|"찜 0개 카테고리에서 골라 보기"| S6_0
+  S7_0 -.->|"게스트 로그인"| S4_0
+  S8_0 -->|"로그인"| S4_0
+  S8_0 -->|"내 기기 바꾸기"| S5_0
+  S8_0 -->|"찜한 게임"| S7_0
+  S8_0 -->|"뭉픽과 대화하기"| S3_0
+  S4_0 -->|"간편 로그인"| S1_0
+  S4_0 -.->|"게스트 또는 닫기 들어온 화면으로"| S8_0
+  S1_0 -->|"완료 또는 건너뛰기 들어온 화면으로"| S8_0
+  S6_0 -->|"홈 탭"| S2_0
+  S7_0 -->|"홈 탭"| S2_0
+  S8_0 -->|"홈 탭"| S2_0
+  classDef has fill:#e8f1ff,stroke:#4a7fd6
+  classDef none fill:#fff4e0,stroke:#d68a1a,stroke-dasharray:4
+  classDef new fill:#ffecec,stroke:#c44,stroke-dasharray:4
+  class S1_0,S2_0,S2_1,S3_0,S4_0,S5_0,S6_0,S7_0,S8_0 has
+  class S0_0 none
+  class S2_2 new
+</pre></div>
+
+<h2>플로우 1: 친구들과 함께할 게임 찾기 (핵심)</h2>
+<p class="goal">퍼소나: 함께 플레이 중심 (P3, P4) / 목표: 친구 여러 명이 인원 · 사양 · 가격 조건에 맞춰 같이 할 게임을 찾는다</p>
+<div class="box"><pre class="mermaid">
+flowchart LR
+  S2_0["조건 선택 결과 2.0"] -->|"필터 4묶음 중 함께 플레이 비용 고르고 PC 탭"| S2_0
+  S2_0 ==>|"결과 카드 누름"| S2_1["게임 상세 2.1"]
+  S2_1 ==>|"스토어 버튼"| EXT["외부 스토어 목표 달성"]
+  S2_0 -.->|"결과 0개 일부 조건 만족 게임 카드"| S2_1
+  S2_0 -.->|"결과 0개 뭉픽에게 물어보기"| S3_0["뭉픽 챗봇 3.0"]
   S3_0 -.->|"이 조건으로 전체 결과 보기"| S2_0
-  S2_1 -.->|"사양 확인 중 뒤로 가서 다른 게임"| S2_0
-  S2_1 -.->|"조건 안 맞음 비슷한 게임"| S2_1
+  S2_1 -.->|"최소 사양 확인 중 뒤로 가서 다른 게임"| S2_0
+  S2_1 -.->|"조건 안 맞음 비슷한 조건의 게임"| S2_1
   classDef has fill:#e8f1ff,stroke:#4a7fd6
   classDef none fill:#fff4e0,stroke:#d68a1a,stroke-dasharray:4
   classDef new fill:#ffecec,stroke:#c44,stroke-dasharray:4
   class S2_0,S2_1,S3_0 has
 </pre></div>
+
 <h2>플로우 2: 검색 화면에서 게임 찾기</h2>
+<p class="goal">퍼소나: 하고 싶은 게임 이름이 이미 있는 사용자 / 목표: 이름이나 장르로 바로 찾아 조건을 확인한다</p>
 <div class="box"><pre class="mermaid">
 flowchart LR
   S2_0["조건 선택 결과 2.0"] -->|"검색창 누름"| S2_2["검색 2.2"]
@@ -46,5 +113,96 @@ flowchart LR
 <li>지금 사람들이 많이 보는 게임: 1~10위 (썸네일 · 순위 · 이름 · 기기 · 가격)</li>
 <li>검색어를 입력하면 위 내용 대신 검색 결과 목록으로 바뀜</li>
 </ol></div>
+
+<h2>플로우 3: 처음 온 사용자가 로그인하고 내 기기 맞추기</h2>
+<p class="goal">퍼소나: 가진 기기가 정해진 사용자 / 목표: 로그인해서 내 기기로 할 수 있는 게임만 보고, 다음에 와도 설정이 남게 한다</p>
+<div class="box"><pre class="mermaid">
+flowchart LR
+  S0_0["시작 화면 0.0"] -->|"1.8초 뒤 자동 또는 누름"| S2_0["조건 선택 결과 2.0"]
+  S2_0 -->|"마이페이지 탭"| S8_0["마이페이지 8.0"]
+  S8_0 ==>|"로그인 버튼"| S4_0["로그인 4.0"]
+  S4_0 ==>|"카카오 구글 네이버로 계속하기"| S1_0["가입 내 기기 설정 1.0"]
+  S1_0 ==>|"기기 고르고 완료하고 시작하기"| S8_0
+  S8_0 ==>|"홈 탭 내 기기 기준 결과"| S2_0
+  S4_0 -.->|"로그인 실패 다시 시도 안내"| S4_0
+  S4_0 -.->|"게스트로 계속하기 또는 닫기"| S8_0
+  S1_0 -.->|"건너뛰기 모든 기기 게임"| S8_0
+  S2_0 -.->|"로그인 없이 모바일 PC 기준 누름"| S5_0["설정 내 기기 5.0"]
+  S8_0 -.->|"내 기기 바꾸기"| S5_0
+  S5_0 -.->|"저장하고 결과 보기 또는 초기화"| S2_0
+  S5_0 -.->|"기기 0개면 하나 이상 고르기 안내"| S5_0
+  classDef has fill:#e8f1ff,stroke:#4a7fd6
+  classDef none fill:#fff4e0,stroke:#d68a1a,stroke-dasharray:4
+  classDef new fill:#ffecec,stroke:#c44,stroke-dasharray:4
+  class S2_0,S8_0,S4_0,S1_0,S5_0 has
+  class S0_0 none
+</pre></div>
+
+<h2>플로우 4: 카테고리에서 바로 골라 보기</h2>
+<p class="goal">퍼소나: 조건을 하나하나 고르기 귀찮은 사용자 / 목표: 장르나 함께할 사람 수 하나만 눌러 맞는 게임을 본다</p>
+<div class="box"><pre class="mermaid">
+flowchart LR
+  S2_0["조건 선택 결과 2.0"] -->|"카테고리 탭"| S6_0["카테고리 6.0"]
+  S6_0 ==>|"장르 누름 예 액션 스포츠 서바이벌"| S2_0
+  S6_0 -->|"누구랑 해요 혼자 둘이서 여럿이"| S2_0
+  S6_0 -->|"이런 상황이라면 예 한 판 짧게"| S2_0
+  S2_0 ==>|"조건이 걸린 결과에서 카드 누름"| S2_1["게임 상세 2.1"]
+  S2_1 ==>|"스토어 버튼"| EXT["외부 스토어 목표 달성"]
+  S6_0 -.->|"불러오기 실패 다시 시도"| S6_0
+  S6_0 -.->|"0개 조건은 흐리게 내 기기에선 아직 없어요"| S6_0
+  classDef has fill:#e8f1ff,stroke:#4a7fd6
+  classDef none fill:#fff4e0,stroke:#d68a1a,stroke-dasharray:4
+  classDef new fill:#ffecec,stroke:#c44,stroke-dasharray:4
+  class S2_0,S6_0,S2_1 has
+</pre></div>
+<div class="box" style="margin-top:12px"><strong>카테고리 6.0 화면 구성 (위에서부터)</strong>
+<ol style="margin:8px 0 0;padding-left:20px;line-height:1.7">
+<li>장르 8개: 액션 · 어드벤처 · 힐링 · 퍼즐/캐주얼 · RPG · 슈팅 · 스포츠 · 서바이벌</li>
+<li>누구랑 해요? 3개: 혼자 · 둘이서 · 여럿이 (5명 이상)</li>
+<li>이런 상황이라면 4개: 내 기기 기준 게임 수 표시</li>
+</ol></div>
+
+<h2>플로우 5: 찜해 두고 친구에게 보내기</h2>
+<p class="goal">퍼소나: 함께 플레이 중심 (P3) / 목표: 마음에 드는 게임을 모아 친구에게 "같이 할래?"라고 보낸다</p>
+<div class="box"><pre class="mermaid">
+flowchart LR
+  S2_0["조건 선택 결과 2.0"] -->|"카드의 하트로 찜"| S2_0
+  S2_0 -->|"결과 카드 누름"| S2_1["게임 상세 2.1"]
+  S2_1 -->|"하트로 찜"| S2_1
+  S2_1 ==>|"찜 탭"| S7_0["찜 7.0"]
+  S7_0 ==>|"친구에게 보내기"| SHARE["친구에게 공유 목표 달성"]
+  S7_0 -->|"카드 누름 다시 확인"| S2_1
+  S7_0 -.->|"공유 창이 없으면 링크 복사 안내"| SHARE
+  S7_0 -.->|"하트 빼기 4초 되돌리기"| S7_0
+  S7_0 -.->|"찜 0개 카테고리에서 골라 보기"| S6_0["카테고리 6.0"]
+  S7_0 -.->|"게스트 로그인하면 찜이 남아요"| S4_0["로그인 4.0"]
+  S4_0 -.->|"로그인 후 돌아옴"| S7_0
+  classDef has fill:#e8f1ff,stroke:#4a7fd6
+  classDef none fill:#fff4e0,stroke:#d68a1a,stroke-dasharray:4
+  classDef new fill:#ffecec,stroke:#c44,stroke-dasharray:4
+  class S2_0,S2_1,S7_0,S6_0,S4_0 has
+</pre></div>
+
+<h2>플로우 6: 뭉픽에게 대화로 물어보기</h2>
+<p class="goal">퍼소나: 조건을 말로 설명하는 게 편한 사용자 (P3 Q10 "3개 정도로 압축 추천") / 목표: 상황을 말하면 뭉픽이 조건으로 바꿔 3개를 추천한다</p>
+<div class="box"><pre class="mermaid">
+flowchart LR
+  S2_0["조건 선택 결과 2.0"] ==>|"떠 있는 뭉픽에게 물어보기"| S3_0["뭉픽 챗봇 3.0"]
+  S8_0["마이페이지 8.0"] -->|"뭉픽과 대화하기"| S3_0
+  S2_0 -.->|"결과 0개 뭉픽에게 물어보기"| S3_0
+  S3_0 ==>|"상황을 말함 예 친구 4명 무료 협동"| S3_0
+  S3_0 ==>|"추천 게임 3개 중 카드 누름"| S2_1["게임 상세 2.1"]
+  S3_0 -->|"이 조건으로 전체 결과 보기"| S2_0
+  S2_1 ==>|"스토어 버튼"| EXT["외부 스토어 목표 달성"]
+  S3_0 -.->|"조건 칩 빼기 더하기로 다시 추천"| S3_0
+  S3_0 -.->|"AI 연결 안 됨 간단 모드로 계속 또는 다시 켜기"| S3_0
+  S3_0 -.->|"딱 맞는 게임 없음 가장 가까운 게임 추천"| S2_1
+  S3_0 -.->|"닫기 들어온 화면으로"| S2_0
+  classDef has fill:#e8f1ff,stroke:#4a7fd6
+  classDef none fill:#fff4e0,stroke:#d68a1a,stroke-dasharray:4
+  classDef new fill:#ffecec,stroke:#c44,stroke-dasharray:4
+  class S2_0,S8_0,S3_0,S2_1 has
+</pre></div>
+
 <script>mermaid.initialize({startOnLoad:true,theme:"neutral",flowchart:{htmlLabels:true}})</script>
 </body></html>
