@@ -13,7 +13,7 @@ flowchart LR
   S2_0 -.->|"결과 0개 일부 조건 만족 관련 게임 카드"| S2_1
   S2_0 -.->|"결과 0개 보조 마스코트에게 물어보기"| S3_0["마스코트 챗봇 3.0"]
   S3_0 -.->|"이 조건으로 전체 결과 보기"| S2_0
-  S2_1 -.->|"사양 확인 중 보정 요청 후 돌아가기"| S2_0
+  S2_1 -.->|"사양 확인 중 뒤로 가서 다른 게임"| S2_0
   S2_1 -.->|"조건 안 맞음 비슷한 게임"| S2_1
   classDef has fill:#e8f1ff,stroke:#4a7fd6
   classDef none fill:#fff4e0,stroke:#d68a1a,stroke-dasharray:4
