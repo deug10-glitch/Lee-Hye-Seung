@@ -1,6 +1,6 @@
 # Gempick 프로토타입
 
-최신본: https://claude.ai/artifact/5LxtcxcHKLTuEH3BrBVUVw (버전 1796377894-2847, 2026-12-04)
+최신본: https://claude.ai/artifact/5LxtcxcHKLTuEH3BrBVUVw (버전 1796378524-a2c8, 2026-12-04)
 
 페이지 파일: `index.html` (약 12.5MB, 위 버전). 브라우저로 바로 열 수 있습니다. 뭉픽 챗봇의 AI 대답은 Claude 안에서만 동작하고, 파일로 열면 키워드로 조건을 찾는 방식으로 대답합니다.
 
