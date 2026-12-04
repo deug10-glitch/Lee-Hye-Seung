@@ -191,7 +191,7 @@ h1,h2,h3{margin:0;line-height:1.3}h1{font-size:24px;font-weight:800}h2{font-size
     <section style="display:flex;flex-direction:column;gap:14px">
       <div style="display:flex;flex-direction:column;gap:4px">
         <h2>한눈에 보는 조건</h2>
-        <span class="sub">자동 추정 = 스토어 정보·리뷰 분석 / 이용자 확인 = 해본 사람이 맞다고 확인</span>
+        <span class="sub">자동 추정 = 스토어 정보·리뷰 분석 / 스토어 정보 = 스팀·앱스토어 공식 정보</span>
       </div>
       <div style="border:1.5px solid var(--line);border-radius:var(--radius);overflow:hidden">
         <table class="facts">
@@ -201,10 +201,6 @@ h1,h2,h3{margin:0;line-height:1.3}h1{font-size:24px;font-weight:800}h2{font-size
       </div>
     </section>
 
-    <section class="box" style="display:flex;flex-direction:column;gap:12px;border:1.5px dashed #b9a6ff">
-      <div><h3>이 정보가 실제와 맞나요?</h3><p class="sub" style="margin:4px 0 0;font-size:14px">해본 사람의 확인이 다음 사람의 선택을 돕습니다.</p></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn-line sm" onclick="toast('확인해 주셔서 고마워요')">맞아요</button><button class="btn-line sm" onclick="toast('고칠 내용을 받았어요. 검토 후 반영할게요')">달라요 · 고치기</button></div>
-    </section>
 
     <section style="display:flex;flex-direction:column;gap:14px">
       <h2>비슷한 조건의 게임</h2>
@@ -460,7 +456,7 @@ function render21(){const g=G[CUR],sel=LAST_SEL.filter(c=>ok(g,c,'전체'));
  ${g.stores.map((s,i)=>s.u?`<a class="${i?'btn-line':'btn'}" href="${s.u}" target="_blank" rel="noopener" onclick="toast('${s.n}로 이동해요')">${s.n} · ${won(s.p)}</a>`:`<button class="btn-line" onclick="toast('${s.n}에서 확인해 주세요')">${s.n} · ${won(s.p)}</button>`).join('')}
  </div><span class="sub" style="font-size:12px">가격은 2026년 11월 정가 기준이에요. 할인·지역에 따라 달라요.</span></div></div>`;
  const pend=(v,src)=>v==null?['<td class="pending">확인 중</td>','<td class="sub">정보 없음</td>',true]:[`<td>${v}</td>`,`<td class="sub">${src}</td>`,false];
- const row=(k,v,src,spec)=>{const [a,b,p]=pend(v,src);return `<tr${spec?' class="r21-spec"':''}><th scope="row">${k}</th>${a}${b}<td>${p?`<button class="btn-line sm" onclick="r21fix(this${spec?',true':''})">해봤다면 알려주세요</button>`:''}</td></tr>`};
+ const row=(k,v,src,spec)=>{const [a,b,p]=pend(v,src);return `<tr${spec?' class="r21-spec"':''}><th scope="row">${k}</th>${a}${b}<td></td></tr>`};
  $('r21-body').innerHTML=[
   row('과금',g.stores.map(s=>`${s.n} ${won(s.p)}`).join(' · ')+(g.price===0&&g.stores.every(s=>s.p===0)?' (게임 안 유료 아이템 있음)':''),'스토어 정보'),
   row('하루 플레이 시간',(g.daily==='하루 20분 이하'?'20분만 해도 충분':'자유')+(g.att?' · 출석 부담 없음':' · 매일 할 일이 있는 편'),'자동 추정'),
