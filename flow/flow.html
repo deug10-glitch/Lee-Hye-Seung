@@ -20,5 +20,31 @@ flowchart LR
   classDef new fill:#ffecec,stroke:#c44,stroke-dasharray:4
   class S2_0,S2_1,S3_0 has
 </pre></div>
+<h2>플로우 2: 검색 화면에서 게임 찾기</h2>
+<div class="box"><pre class="mermaid">
+flowchart LR
+  S2_0["조건 선택 결과 2.0"] -->|"검색창 누름"| S2_2["검색 2.2"]
+  S2_2 -->|"최근 본 게임 카드"| S2_1["게임 상세 2.1"]
+  S2_2 -->|"많이 보는 게임 순위 누름"| S2_1
+  S2_2 -->|"검색어 입력 후 결과 누름"| S2_1
+  S2_2 -->|"인기 장르 누름 조건 자동 적용"| S2_0
+  S2_1 -->|"스토어 버튼"| EXT["외부 스토어 목표 달성"]
+  S2_1 -.->|"뒤로 최근 본 게임 맨 앞에 추가됨"| S2_2
+  S2_2 -.->|"검색 결과 0개 다른 이름이나 장르로 다시 검색"| S2_2
+  S2_2 -.->|"뒤로"| S2_0
+  classDef has fill:#e8f1ff,stroke:#4a7fd6
+  classDef none fill:#fff4e0,stroke:#d68a1a,stroke-dasharray:4
+  classDef new fill:#ffecec,stroke:#c44,stroke-dasharray:4
+  class S2_0,S2_1 has
+  class S2_2 new
+</pre></div>
+<div class="box" style="margin-top:12px"><strong>검색 2.2 화면 구성 (위에서부터)</strong>
+<ol style="margin:8px 0 0;padding-left:20px;line-height:1.7">
+<li>상단: 뒤로 버튼 + 검색창 (들어오면 바로 입력 가능)</li>
+<li>최근 본 게임: 가로로 넘기는 카드, 최대 10개, 전체 삭제·되돌리기</li>
+<li>인기 장르: 힐링 · RPG · 액션 · 협동 · 퍼즐/캐주얼 · 어드벤처 · 슈팅 · 경쟁 · 귀여운 그래픽 · 어두운 분위기</li>
+<li>지금 사람들이 많이 보는 게임: 1~10위 (썸네일 · 순위 · 이름 · 기기 · 가격)</li>
+<li>검색어를 입력하면 위 내용 대신 검색 결과 목록으로 바뀜</li>
+</ol></div>
 <script>mermaid.initialize({startOnLoad:true,theme:"neutral",flowchart:{htmlLabels:true}})</script>
 </body></html>
