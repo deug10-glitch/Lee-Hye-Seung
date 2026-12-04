@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>서비스 플로우</title>
 <style>body{font-family:system-ui,sans-serif;margin:0;padding:24px;background:#fafaf8;color:#222}h1{font-size:22px}h2{font-size:17px;margin:32px 0 6px}.box{background:#fff;border:1px solid #ddd;border-radius:12px;padding:16px;overflow-x:auto}.lg{font-size:13px;color:#555}.lg span{display:inline-block;margin-right:14px}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}.goal{font-size:13px;color:#555;margin:0 0 8px}</style>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script></head><body>
@@ -60,9 +60,9 @@ flowchart LR
   S6_0 -->|"홈 탭"| S2_0
   S7_0 -->|"홈 탭"| S2_0
   S8_0 -->|"홈 탭"| S2_0
-  classDef has fill:#e8f1ff,stroke:#4a7fd6
-  classDef none fill:#fff4e0,stroke:#d68a1a,stroke-dasharray:4
-  classDef new fill:#ffecec,stroke:#c44,stroke-dasharray:4
+  classDef has fill:#e8f1ff,stroke:#4a7fd6,color:#222
+  classDef none fill:#fff4e0,stroke:#d68a1a,stroke-dasharray:4,color:#222
+  classDef new fill:#ffecec,stroke:#c44,stroke-dasharray:4,color:#222
   class S1_0,S2_0,S2_1,S3_0,S4_0,S5_0,S6_0,S7_0,S8_0 has
   class S0_0 none
   class S2_2 has
@@ -80,9 +80,9 @@ flowchart LR
   S3_0 -.->|"이 조건으로 전체 결과 보기"| S2_0
   S2_1 -.->|"최소 사양 확인 중 뒤로 가서 다른 게임"| S2_0
   S2_1 -.->|"조건 안 맞음 비슷한 조건의 게임"| S2_1
-  classDef has fill:#e8f1ff,stroke:#4a7fd6
-  classDef none fill:#fff4e0,stroke:#d68a1a,stroke-dasharray:4
-  classDef new fill:#ffecec,stroke:#c44,stroke-dasharray:4
+  classDef has fill:#e8f1ff,stroke:#4a7fd6,color:#222
+  classDef none fill:#fff4e0,stroke:#d68a1a,stroke-dasharray:4,color:#222
+  classDef new fill:#ffecec,stroke:#c44,stroke-dasharray:4,color:#222
   class S2_0,S2_1,S3_0 has
 </pre></div>
 
@@ -118,9 +118,9 @@ flowchart LR
   S2_1 -.->|"뒤로 최근 본 게임 맨 앞에 추가됨"| S2_2
   S2_2 -.->|"검색 결과 0개 다른 이름이나 장르로 다시 검색"| S2_2
   S2_2 -.->|"뒤로"| S2_0
-  classDef has fill:#e8f1ff,stroke:#4a7fd6
-  classDef none fill:#fff4e0,stroke:#d68a1a,stroke-dasharray:4
-  classDef new fill:#ffecec,stroke:#c44,stroke-dasharray:4
+  classDef has fill:#e8f1ff,stroke:#4a7fd6,color:#222
+  classDef none fill:#fff4e0,stroke:#d68a1a,stroke-dasharray:4,color:#222
+  classDef new fill:#ffecec,stroke:#c44,stroke-dasharray:4,color:#222
   class S2_0,S2_1 has
   class S2_2 has
 </pre></div>
@@ -150,9 +150,9 @@ flowchart LR
   S8_0 -.->|"내 기기 바꾸기"| S5_0
   S5_0 -.->|"저장하고 결과 보기 또는 초기화"| S2_0
   S5_0 -.->|"기기 0개면 하나 이상 고르기 안내"| S5_0
-  classDef has fill:#e8f1ff,stroke:#4a7fd6
-  classDef none fill:#fff4e0,stroke:#d68a1a,stroke-dasharray:4
-  classDef new fill:#ffecec,stroke:#c44,stroke-dasharray:4
+  classDef has fill:#e8f1ff,stroke:#4a7fd6,color:#222
+  classDef none fill:#fff4e0,stroke:#d68a1a,stroke-dasharray:4,color:#222
+  classDef new fill:#ffecec,stroke:#c44,stroke-dasharray:4,color:#222
   class S2_0,S8_0,S4_0,S1_0,S5_0 has
   class S0_0 none
 </pre></div>
@@ -169,9 +169,9 @@ flowchart LR
   S2_1 ==>|"스토어 버튼"| EXT["외부 스토어 목표 달성"]
   S6_0 -.->|"불러오기 실패 다시 시도"| S6_0
   S6_0 -.->|"0개 조건은 흐리게 내 기기에선 아직 없어요"| S6_0
-  classDef has fill:#e8f1ff,stroke:#4a7fd6
-  classDef none fill:#fff4e0,stroke:#d68a1a,stroke-dasharray:4
-  classDef new fill:#ffecec,stroke:#c44,stroke-dasharray:4
+  classDef has fill:#e8f1ff,stroke:#4a7fd6,color:#222
+  classDef none fill:#fff4e0,stroke:#d68a1a,stroke-dasharray:4,color:#222
+  classDef new fill:#ffecec,stroke:#c44,stroke-dasharray:4,color:#222
   class S2_0,S6_0,S2_1 has
 </pre></div>
 <div class="box" style="margin-top:12px"><strong>카테고리 6.0 화면 구성 (위에서부터)</strong>
@@ -196,9 +196,9 @@ flowchart LR
   S7_0 -.->|"찜 0개 카테고리에서 골라 보기"| S6_0["카테고리 6.0"]
   S7_0 -.->|"게스트 로그인하면 찜이 남아요"| S4_0["로그인 4.0"]
   S4_0 -.->|"로그인 후 돌아옴"| S7_0
-  classDef has fill:#e8f1ff,stroke:#4a7fd6
-  classDef none fill:#fff4e0,stroke:#d68a1a,stroke-dasharray:4
-  classDef new fill:#ffecec,stroke:#c44,stroke-dasharray:4
+  classDef has fill:#e8f1ff,stroke:#4a7fd6,color:#222
+  classDef none fill:#fff4e0,stroke:#d68a1a,stroke-dasharray:4,color:#222
+  classDef new fill:#ffecec,stroke:#c44,stroke-dasharray:4,color:#222
   class S2_0,S2_1,S7_0,S6_0,S4_0 has
 </pre></div>
 
@@ -217,9 +217,9 @@ flowchart LR
   S3_0 -.->|"AI 연결 안 됨 (로그인 안 함 · Claude 밖에서 열기 · 허용 거부) 간단 모드로 계속 또는 다시 켜기"| S3_0
   S3_0 -.->|"딱 맞는 게임 없음 가장 가까운 게임 추천"| S2_1
   S3_0 -.->|"닫기 들어온 화면으로"| S2_0
-  classDef has fill:#e8f1ff,stroke:#4a7fd6
-  classDef none fill:#fff4e0,stroke:#d68a1a,stroke-dasharray:4
-  classDef new fill:#ffecec,stroke:#c44,stroke-dasharray:4
+  classDef has fill:#e8f1ff,stroke:#4a7fd6,color:#222
+  classDef none fill:#fff4e0,stroke:#d68a1a,stroke-dasharray:4,color:#222
+  classDef new fill:#ffecec,stroke:#c44,stroke-dasharray:4,color:#222
   class S2_0,S8_0,S3_0,S2_1 has
 </pre></div>
 
