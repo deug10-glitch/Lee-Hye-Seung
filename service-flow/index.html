@@ -223,5 +223,13 @@ flowchart LR
   class S2_0,S8_0,S3_0,S2_1 has
 </pre></div>
 
-<script>mermaid.initialize({startOnLoad:true,theme:"neutral",flowchart:{htmlLabels:true}})</script>
+<script>
+/* 아티팩트 화면은 자체 그림 도구로 그리므로, 그때는 여기서 다시 그리지 않음 (두 번 그리면 상자 글자가 비어 보임) */
+if(typeof mermaid!=="undefined")mermaid.initialize({startOnLoad:false,theme:"neutral",flowchart:{htmlLabels:true}});
+window.addEventListener("load",function(){
+  if(typeof mermaid==="undefined")return;
+  if(document.querySelector("pre.mermaid[data-claude-mermaid-claimed]")||document.querySelector(".mermaid-diagram"))return;
+  mermaid.run({querySelector:"pre.mermaid"});
+});
+</script>
 </body></html>
