@@ -4,7 +4,7 @@
   "boards": {
     "Chat.dc.html": {
       "expand": "fill",
-      "h": 960,
+      "h": 1340,
       "title": "04 마스코트 챗봇",
       "w": 1280,
       "x": 4080,
@@ -65,6 +65,30 @@
       "w": 1280,
       "x": 9520,
       "y": 0
+    },
+    "6.0-category.dc.html": {
+      "expand": "fill",
+      "h": 1600,
+      "title": "09 카테고리",
+      "w": 1280,
+      "x": 10880,
+      "y": 0
+    },
+    "7.0-wish.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "title": "10 찜",
+      "w": 1280,
+      "x": 12240,
+      "y": 0
+    },
+    "8.0-mypage.dc.html": {
+      "expand": "fill",
+      "h": 1400,
+      "title": "11 마이페이지",
+      "w": 1280,
+      "x": 13600,
+      "y": 0
     }
   },
   "createdOnFiles": {
@@ -78,7 +102,7 @@
   "notes": {
     "flowTitle": {
       "kind": "title1",
-      "maxW": 8080,
+      "maxW": 14880,
       "text": "Gempick 반응형 웹 · 주요 화면 흐름",
       "w": 240,
       "x": 0,
@@ -93,7 +117,10 @@
     "4.0-login.dc.html",
     "5.0-settings.dc.html",
     "2.2-search.dc.html",
-    "0.0-splash.dc.html"
+    "0.0-splash.dc.html",
+    "6.0-category.dc.html",
+    "7.0-wish.dc.html",
+    "8.0-mypage.dc.html"
   ],
   "pages": [],
   "title": "Gempick 와이어프레임"
