@@ -167,7 +167,7 @@ h1,h2,h3{margin:0;line-height:1.3}h1{font-size:24px;font-weight:800}h2{font-size
       <div id="r20-empty" style="display:none;flex-direction:column;gap:16px">
         <div class="box" style="display:flex;flex-direction:column;align-items:stretch;gap:12px">
           <img data-m="sad" alt="" style="width:72px;height:72px;object-fit:contain;align-self:center"><div><h3>조건에 딱 맞는 게임이 없어요</h3><p class="sub" style="margin:4px 0 0">조건을 버리지 않아도 돼요. 고른 조건 중 일부를 만족하고 매칭이 잘 되는 게임을 골랐어요.</p></div>
-          <a class="btn-line sm" href="#3.0" onclick="c30fromZero()"><span class="mascot" aria-hidden="true"></span>뭉픽에게 물어보기</a>
+          <a class="btn-line sm" href="#3.0"><span class="mascot" aria-hidden="true"></span>뭉픽에게 물어보기</a>
         </div>
         <div id="r20-partial" style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px"></div>
       </div>
@@ -473,7 +473,7 @@ function partial(sel,t){const gs=sel.filter(c=>GEN.includes(c));if(gs.length>1)s
 const people=g=>g.min===g.max?g.max+'인':g.min+'~'+g.max+'인';
 function img(g,cls){if(!g.img){let h=0;for(const c of g.id)h=(h*31+c.charCodeAt(0))%360;h=230+(h%110)-40;return `<div class="gimg tile cover ${cls||''}" style="background:radial-gradient(120% 90% at 85% 10%,hsla(${h+40},90%,62%,.55),transparent 60%),linear-gradient(150deg,hsl(${h},55%,16%),hsl(${h},70%,42%))"><span>${esc(g.name)}</span><em>${esc(g.plat.join(' · '))}</em></div>`}return `<div class="gimg ${cls||''}" style="${g.wide?'':'background:'+g.bg}"><img class="${g.wide?'wide':'icon'}" src="${g.img}" alt=""></div>`}
 const badges=g=>g.plat.map(p=>`<span class="badge">${p}</span>`).join(' ');
-function card(g,t,extra){return `<a class="card" href="#2.1" onclick="openGame('${g.id}')">${img(g)}<div class="cbody">${extra||`<div>${badges(g)}</div>`}<h3>${esc(g.name)}</h3><dl><dt>과금</dt><dd>${priceFor(g,t)===0?'무료':'구매 '+won(priceFor(g,t))}</dd><dt>하루 시간</dt><dd>${g.daily==='하루 20분 이하'?'20분 이하 OK':'자유'}</dd><dt>광고</dt><dd>${g.ads}</dd><dt>인원</dt><dd>${people(g)}</dd></dl></div></a>`}
+function card(g,t,extra){return `<a class="card" href="#2.1" onclick="openGame('${g.id}')">${img(g)}<div class="cbody">${extra||`<div>${badges(g)}</div>`}<h3>${esc(g.name)}</h3><dl><dt>과금</dt><dd>${priceFor(g,t)===0?'무료':'구매 '+won(priceFor(g,t))}</dd><dt>하루 시간</dt><dd>${g.daily==='하루 20분 이하'?'20분 이하 OK':'자유'}</dd><dt>인원</dt><dd>${people(g)}</dd></dl></div></a>`}
 
 const S20=()=>$('2.0');
 const sel20=()=>[...S20().querySelectorAll('.cond .chip.on')].map(c=>c.textContent);
@@ -631,21 +631,6 @@ function renderAns(){$('c30-ans').style.display='flex';const NO=C.no||[],keep=g=
 window.c30rm=function(c,no){if(no){C.no=(C.no||[]).filter(x=>x!==c);renderAns();toast(`'${c}' 게임도 다시 보여 줄게요`);return}if(c===C.tab)C.tab='전체';else C.sel=C.sel.filter(x=>x!==c);renderAns();toast(`'${c}' 조건을 뺐어요`)};
 window.c30add=function(){const n=['귀여운 그래픽','출석 부담 없음','하루 20분 이하','협동'].find(x=>!C.sel.includes(x));if(!n)return;C.sel.push(n);renderAns();toast(`'${n}' 조건을 더했어요`)};
 window.c30apply=function(){setR20(C.sel.filter(c=>S20().querySelector('.cond')&&[...S20().querySelectorAll('.cond .chip')].some(x=>x.textContent===c)),C.tab);toast('대화에서 정한 조건을 결과에 적용했어요')};
-/* 결과 0개에서 뭉픽에게 오면: 2.0 조건을 칩으로 이어받고, 무엇을 빼면 몇 개가 나오는지 먼저 알려 줌 (UT F2) */
-let ZERO_IN=false;
-window.c30fromZero=function(){ZERO_IN=true};
-function zeroHelp(){ZERO_IN=false;try{
- const sel=[...(window.LAST_SEL||[])],tab=tab20();C={sel:[],tab:tab,no:[]};sel.forEach(addC);
- if(!C.sel.length||match(C.sel,C.tab).length)return;
- const opts=C.sel.map(c=>({c,n:match(C.sel.filter(x=>x!==c),C.tab).length})).filter(o=>o.n>0).sort((a,b)=>b.n-a.n);
- if(C.tab!=='전체'){const n=match(C.sel,'전체').length;if(n>0)opts.push({c:C.tab,n,tab:1});opts.sort((a,b)=>b.n-a.n)}
- const list=[...(C.tab!=='전체'?[C.tab]:[]),...C.sel].map(c=>`'${c}'`).join(', ');
- bubble('bot',`2.0에서 고른 조건(${list})을 그대로 가져왔어요. 이 조건을 모두 만족하는 게임은 0개였어요.`);
- showAns();
- if(opts.length){bubble('bot',`${opts.slice(0,2).map(o=>`'${o.c}' ${o.tab?'기기를':'조건을'} 빼면 ${o.n}개`).join(', ')}가 나와요. 어떤 걸 풀어 볼까요?`);
-  const d=document.createElement('div');d.className='c30-qr';opts.slice(0,2).forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=`'${o.c}' 빼고 보기 (${o.n}개)`;b.onclick=()=>{d.remove();bubble('me',`'${o.c}' 빼고 보여 줘`);c30rm(o.c);showAns()};d.append(b)});$('c30-log').append(d);setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'end'}),600)}
- else bubble('bot','조건을 하나만 빼서는 아직 게임이 없어요. 위 칩을 눌러 두세 개를 빼 보세요.')}catch(e){try{console.error(e)}catch(_){}}}
-addEventListener('hashchange',e=>{if(ZERO_IN&&hid(e.newURL)==='3.0')setTimeout(zeroHelp,350)});
 /* 뭉픽 AI 모드: 연결 상태 표시 · 다시 켜기 · 대화 지시문 */
 let SAMPLE=null,AI=false,PERM=null,READY=false,TURNS=[],BUSY=false;
 function setMode(){const on=!!(SAMPLE&&AI),m=$('c30-mode');m.className='c30-mode '+(on?'on':READY?'off':'wait');
