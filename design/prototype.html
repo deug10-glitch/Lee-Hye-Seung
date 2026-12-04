@@ -73,7 +73,7 @@ h1,h2,h3{margin:0;line-height:1.3}h1{font-size:24px;font-weight:800}h2{font-size
 .perk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px}.perk li{display:flex;gap:8px;align-items:center}.perk li::before{content:"✓";flex:none;width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--text);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .sns{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:12px;border:none;font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:transform .08s,filter .15s}.sns:hover{filter:brightness(.96)}.sns:active{transform:scale(.97)}
 .sns svg{position:absolute;left:16px;width:22px;height:22px}
-.sns.kakao{background:#FEE500;color:#191600}.sns.google{background:#fff;color:var(--text);border:1.5px solid var(--line)}.sns.naver{background:#03C75A;color:#fff}.sns.guest{background:var(--surface);color:#4a22c9}
+.sns.kakao{background:#FEE500;color:#191600}.sns.google{background:#fff;color:var(--text);border:1.5px solid var(--line)}.sns.naver{background:#03C75A;color:#06240f}.sns.guest{background:var(--surface);color:#4a22c9}
 .or{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--sub)}.or::before,.or::after{content:"";flex:1;height:1.5px;background:var(--line)}
 .hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding-top:8px}
 .halo{width:136px;height:136px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#fff 0,#f5f1ff 55%,#ebe4ff 100%);display:flex;align-items:center;justify-content:center;margin-bottom:14px;box-shadow:0 0 0 8px #faf8ff}
@@ -96,7 +96,7 @@ h1,h2,h3{margin:0;line-height:1.3}h1{font-size:24px;font-weight:800}h2{font-size
 .tabbar .cnt{position:absolute;top:5px;left:calc(50% + 5px);min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--accent);color:var(--text);font-size:10px;font-weight:800;display:none;align-items:center;justify-content:center}.tabbar .cnt.on{display:flex}
 .ttl{display:flex;align-items:center;min-height:44px;font-size:20px;font-weight:800}
 .wcard{position:relative;display:flex;min-width:0}.wcard>.card{flex:1;min-width:0}
-.wheart{position:absolute;top:8px;right:8px;z-index:2;width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.94);box-shadow:0 1px 5px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--sub);transition:transform .08s}
+.wheart{position:absolute;top:6px;right:6px;z-index:2;width:44px;height:44px;border-radius:50%;border:none;background:rgba(255,255,255,.94);box-shadow:0 1px 5px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--sub);transition:transform .08s}
 .wheart:active{transform:scale(.9)}.wheart svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 .wheart.on{color:var(--main)}.wheart.on svg{fill:currentColor}
 .wheart.inline{position:static;flex:none;width:48px;height:48px;background:var(--surface);box-shadow:none}.wheart.inline svg{width:24px;height:24px}
@@ -186,7 +186,7 @@ h1,h2,h3{margin:0;line-height:1.3}h1{font-size:24px;font-weight:800}h2{font-size
 </section>
 <section class="screen" id="2.1" data-name="게임 상세">
   <header class="topbar">
-    <button class="btn-line sm" onclick="goBack('2.0')">← 뒤로</button>
+    <button class="btn-line sm" onclick="goBack('2.0')" aria-label="뒤로" style="width:44px;padding:0;font-size:18px">←</button><strong style="font-size:17px">게임 상세</strong>
     <a class="logo" href="#2.0" style="margin-left:auto">Gempick</a>
   </header>
   <div style="padding:20px 16px;display:flex;flex-direction:column;gap:28px">
@@ -231,8 +231,7 @@ h1,h2,h3{margin:0;line-height:1.3}h1{font-size:24px;font-weight:800}h2{font-size
     </header>
     <div id="c30-log" style="flex:1;padding:20px 16px;display:flex;flex-direction:column;gap:14px">
       <img data-m="greeting" alt="" style="width:84px;height:84px;object-fit:contain;margin:0 0 -6px 38px"><div class="bub bot say">오늘은 어떤 게임 찾아요? 누구랑, 어디서, 얼마나 할지 말해 주세요.</div>
-      <div class="bub me">친구 다섯 명이랑 PC로 같이 할 거 찾는데, 다들 사양이 달라서 무거운 건 안 돼. 너무 비싸도 곤란해.</div>
-      <div id="c30-ans" class="bub bot" style="white-space:normal;max-width:100%;display:flex;flex-direction:column;gap:12px"></div>
+      <div id="c30-ans" class="bub bot" style="display:none;white-space:normal;max-width:100%;flex-direction:column;gap:12px"></div>
     </div>
     <form onsubmit="c30send(event)" style="position:sticky;bottom:0;background:#fff;border-top:1.5px solid var(--line);padding:12px 16px;display:flex;gap:8px;align-items:flex-end">
       <label style="flex:1;display:flex;flex-direction:column;gap:2px"><span class="sub" style="font-size:12px">메시지</span><input id="c30-msg" class="input" type="text" placeholder="무엇이든 물어보세요 · 예: 로블록스 공포 게임 추천"></label>
@@ -299,7 +298,7 @@ h1,h2,h3{margin:0;line-height:1.3}h1{font-size:24px;font-weight:800}h2{font-size
 <section class="screen" id="5.0" data-name="설정 (내 기기 수정)">
   <div style="display:flex;flex-direction:column;min-height:100%">
     <header class="topbar">
-      <button class="btn-line sm" onclick="goBack('2.0')">← 뒤로</button>
+      <button class="btn-line sm" onclick="goBack('2.0')" aria-label="뒤로" style="width:44px;padding:0;font-size:18px">←</button><strong style="font-size:17px">설정</strong>
       <a class="logo" href="#2.0" style="margin-left:auto">Gempick</a>
     </header>
     <div style="flex:1;padding:24px 16px;display:flex;flex-direction:column;gap:20px">
@@ -483,7 +482,7 @@ function render21(){const g=G[CUR],sel=LAST_SEL.filter(c=>ok(g,c,'전체'));
 }
 window.r21spec=function(p){SPECPEND=p;render21()};
 /* ---------- 3.0 ---------- */
-let C={sel:['5인 이상','저사양','협동','3만 원 이하'],tab:'PC'};
+let C={sel:[],tab:'전체'};
 const GROUPS=[['무과금 가능','1만 원 이하','3만 원 이하','5만 원 이하','10만 원 이하','10만 원 이상'],['혼자','2인','3~4인','5인 이상']];
 const KW=[[/무료|공짜|무과금|돈 ?안/,'무과금 가능'],[/1만/,'1만 원 이하'],[/3만|2만|싸|저렴|비싸|가성비/,'3만 원 이하'],[/5만|4만/,'5만 원 이하'],[/10만/,'10만 원 이하'],[/광고/,'강제 광고 없음'],[/짧|잠깐|20분|출퇴근|지하철|틈틈/,'하루 20분 이하'],[/5분|한 판 짧/,'한 판 5분 이내'],
 [/오프라인|비행기|와이파이 ?없/,'오프라인 가능'],[/사양|노트북|똥컴|무거운|가벼운/,'저사양'],[/같이|협동|함께|힘 ?합/,'협동'],[/경쟁|대결|이기|랭크|대전/,'경쟁'],[/귀여/,'귀여운 그래픽'],[/액션|싸우|때리/,'액션'],[/어드벤처|모험|탐험|스토리/,'어드벤처'],[/퍼즐|캐주얼|가볍게|머리/,'퍼즐/캐주얼'],[/rpg|알피지|키우|성장|육성/i,'RPG'],[/슈팅|총|fps|에임/i,'슈팅'],[/힐링|편안|느긋|잔잔/,'힐링'],
@@ -491,7 +490,7 @@ const KW=[[/무료|공짜|무과금|돈 ?안/,'무과금 가능'],[/1만/,'1만 
 [/혼자|솔로|싱글/,'혼자'],[/둘이|2명|두 ?명|커플|여친|남친|친구 ?한 ?명/,'2인'],[/셋|넷|3명|4명|세 ?명|네 ?명/,'3~4인'],[/다섯|여섯|일곱|여덟|[5-9]명|여러 ?명|단체|반 친구/,'5인 이상']];
 const PL=[[/pc|컴퓨터|스팀/i,'PC'],[/폰|모바일|핸드폰|휴대폰|지하철/,'모바일'],[/스위치|콘솔|플스|ps5|엑박|xbox/i,'콘솔']];
 function addC(c){GROUPS.forEach(gr=>{if(gr.includes(c))C.sel=C.sel.filter(x=>!gr.includes(x))});if(c==='혼자')C.sel=C.sel.filter(x=>!['협동','경쟁'].includes(x));if(['협동','경쟁','2인','3~4인','5인 이상'].includes(c))C.sel=C.sel.filter(x=>x!=='혼자');if(!C.sel.includes(c))C.sel.push(c)}
-function renderAns(){const r=match(C.sel,C.tab),p=r.length?r.slice(0,3).map(g=>({g,no:[]})):partial(C.sel,C.tab).slice(0,3);
+function renderAns(){$('c30-ans').style.display='flex';const r=match(C.sel,C.tab),p=r.length?r.slice(0,3).map(g=>({g,no:[]})):partial(C.sel,C.tab).slice(0,3);
  const chips=[...(C.tab!=='전체'?[C.tab]:[]),...C.sel];
  $('c30-ans').innerHTML=`<img class="mexp" src="${r.length?MASCOT.cheering:p.length?MASCOT.thinking:MASCOT.crying}" alt=""><span>이렇게 조건을 잡았어요. 빼거나 더할 게 있으면 눌러서 바꿔 주세요.</span>
  <div style="display:flex;flex-wrap:wrap;gap:8px">${chips.map(c=>`<button class="chip on" onclick="c30rm('${c}')">${c} ×</button>`).join('')}<button class="chip" style="border-style:dashed;background:transparent" onclick="c30add()">+ 조건 추가</button></div>
@@ -605,7 +604,7 @@ function onEnter(to){if(to&&NAV[NAV.length-1]!==to)NAV.push(to);if(NAV.length>40
  if(to==='6.0')render60();if(to==='7.0')render70();if(to==='8.0')render80()}
 addEventListener('hashchange',e=>onEnter(hid(e.newURL)));
 onEnter(hid(location.href)||'0.0');updWish();
-render20();render21();renderAns();
+render20();render21();
 })();
 </script>
 <script>
